@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+  <title>To Do List </title>
+
+  <style>
+
+    body{
+      background-color: #121212;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    h2{
+      color: #00ffcc;
+    }
+
+    input{
+      padding: 10px;
+      width: 220px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    button{
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background-color: #00ffcc;
+    }
+
+    button:hover{
+      background-color: #00ccaa;
+    }
+
+    ul{
+      list-style: none;
+      padding: 0;
+    }
+
+    li{
+      background-color: #1e1e1e;
+      width: 320px;
+      margin: 10px auto;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<h2>To Do List App</h2>
+
+<input type="text" id="task" placeholder="Enter Task">
+
+<button onclick="addTask()">Add</button>
+
+<button onclick="hideTasks()">Hide</button>
+
+<button onclick="showTasks()">Show</button>
+
+<button onclick="refreshPage()">Refresh</button>
+
+<ul id="list"></ul>
+
+<script>
+
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+let hidden = JSON.parse(localStorage.getItem("hidden")) || false;
+
+displayTasks();
+
+if(hidden){
+  document.getElementById("list").style.display = "none";
+}
+
+function addTask(){
+
+  let taskInput = document.getElementById("task");
+
+  let task = taskInput.value;
+
+  if(task == ""){
+    alert("Enter Task");
+    return;
+  }
+
+  tasks.push(task);
+
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+
+  notify("Task Added");
+
+  taskInput.value = "";
+
+  displayTasks();
+}
+
+function displayTasks(){
+
+  let list = document.getElementById("list");
+
+  list.innerHTML = "";
+
+  tasks.forEach((task,index)=>{
+
+    list.innerHTML += `
+    
+    <li>
+      ${task}
+      <br><br>
+
+      <button onclick="editTask(${index})">
+      Edit
+      </button>
+
+      <button onclick="deleteTask(${index})">
+      Delete
+      </button>
+
+    </li>
+    
+    `;
+  });
+}
+
+function editTask(index){
+
+  let newTask = prompt("Edit Task", tasks[index]);
+
+  if(newTask != null && newTask != ""){
+
+    tasks[index] = newTask;
+
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+
+    notify("Task Updated");
+
+    displayTasks();
+  }
+}
+
+function deleteTask(index){
+
+  tasks.splice(index,1);
+
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+
+  notify("Task Deleted");
+
+  displayTasks();
+}
+
+function hideTasks(){
+
+  document.getElementById("list").style.display = "none";
+
+  localStorage.setItem("hidden", true);
+}
+
+function showTasks(){
+
+  document.getElementById("list").style.display = "block";
+
+  localStorage.setItem("hidden", false);
+}
+
+function refreshPage(){
+
+  location.reload();
+}
+
+function notify(message){
+
+  if(Notification.permission === "granted"){
+
+    new Notification(message);
+  }
+}
+
+if(Notification.permission !== "granted"){
+
+  Notification.requestPermission();
+}
+
+</script>
+
+</body>
+</html>

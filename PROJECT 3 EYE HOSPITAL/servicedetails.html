@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services Details - Carenix Eye Care</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #0d6e6e;
+      --teal-dark: #0a5555;
+      --teal-light: #e6f4f4;
+      --navy: #0f1f3d;
+      --primary: #0d5c4e;
+      --primary-dark: #0a4a3e;
+      --accent: #17a589;
+      --text-dark: #0d2240;
+      --text-gray: #6b7280;
+      --bg-light: #f0faf7;
+      --white: #ffffff;
+      --text: #444;
+      --border: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+    .top-bar { background: var(--navy); color: #fff; padding: 10px 0; font-size: 13px; }
+    .top-bar .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .top-bar-left { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .top-bar-left span { display: flex; align-items: center; gap: 7px; opacity: .9; }
+    .top-bar-left i { color: var(--accent); font-size: 13px; }
+    .top-bar-right .search-bar { display: flex; align-items: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 5px 12px; gap: 8px; }
+    .top-bar-right .search-bar input { background: none; border: none; color: #fff; outline: none; font-size: 13px; width: 140px; }
+    .top-bar-right .search-bar input::placeholder { color: rgba(255,255,255,.6); }
+    .top-bar-right .search-bar i { color: rgba(255,255,255,.7); cursor: pointer; }
+
+    .navbar { background: #fff; padding: 0; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; color: var(--navy); text-decoration: none; }
+    .logo-icon { width: 40px; height: 40px; background: var(--navy); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-icon svg { width: 24px; height: 24px; fill: #fff; }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links>li { position: relative; }
+    .nav-links>li>a { display: flex; align-items: center; gap: 4px; padding: 10px 14px; color: var(--text-dark); text-decoration: none; font-weight: 600; font-size: 14.5px; transition: color .2s; border-radius: 6px; }
+    .nav-links>li>a:hover, .nav-links>li>a.active { color: var(--primary); }
+    .nav-links>li>a i.fa-chevron-down { font-size: 11px; transition: transform .2s; }
+    .nav-links>li:hover>a i.fa-chevron-down { transform: rotate(180deg); }
+    .dropdown { display: none; position: absolute; top: calc(100% + 6px); left: 0; background: #fff; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 12px 36px rgba(0,0,0,.12); min-width: 180px; padding: 8px 0; z-index: 999; }
+    .dropdown a { display: flex; align-items: center; gap: 10px; padding: 10px 18px; color: var(--text-dark); text-decoration: none; font-size: 14px; font-weight: 500; transition: all .2s; }
+    .dropdown a:hover, .dropdown a.active { background: var(--bg-light); color: var(--primary); padding-left: 22px; }
+    .nav-links>li:hover .dropdown { display: block; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .btn-appointment { background: var(--primary); color: #fff; padding: 11px 22px; border-radius: 8px; border: none; cursor: pointer; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: all .3s; text-decoration: none; }
+    .btn-appointment:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(13,92,78,.3); }
+    .hamburger { width: 42px; height: 42px; border: 1.5px solid var(--border); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer; background: none; padding: 0; }
+    .hamburger span { width: 18px; height: 2px; background: var(--text-dark); display: block; border-radius: 2px; }
+
+    .mobile-menu { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 2000; align-items: flex-start; justify-content: flex-end; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu-inner { background: #fff; width: 300px; height: 100vh; overflow-y: auto; padding: 24px; }
+    .mobile-close { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+    .mobile-close button { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-dark); }
+    .mobile-nav { list-style: none; }
+    .mobile-nav li a { display: block; padding: 12px 0; font-size: 15px; font-weight: 600; color: var(--text-dark); text-decoration: none; border-bottom: 1px solid var(--border); transition: color .2s; }
+    .mobile-nav li a:hover { color: var(--primary); }
+
+    /* ── HERO BANNER ── */
+    .hero {
+      background: linear-gradient(135deg, #c8f0ee 0%, #d6eaff 50%, #fde8d8 100%);
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .hero-deco { position: absolute; pointer-events: none; }
+    .hero-deco.stethoscope { left: 160px; top: 50%; transform: translateY(-50%); font-size: 72px; opacity: .85; }
+    .hero-deco.cross { right: 160px; top: 40%; font-size: 60px; color: #f0a080; font-weight: 200; line-height: 1; }
+    .hero-deco.diamond { left: 46%; top: 65%; width: 44px; height: 44px; border: 2px solid #a0b0e0; border-radius: 4px; transform: rotate(20deg); }
+
+    .hero-content h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; color: var(--navy); }
+    .breadcrumb { margin-top: 12px; font-size: .9rem; color: var(--navy); }
+    .breadcrumb a { color: var(--navy); text-decoration: none; }
+    .breadcrumb .sep { margin: 0 8px; }
+    .breadcrumb .current { color: var(--teal); font-weight: 600; }
+
+    /* ── MAIN LAYOUT ── */
+    .main-wrap {
+      max-width: 1200px;
+      margin: 56px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 24px; }
+
+    .sidebar-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+    }
+
+    .sidebar-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .sidebar-card .underline {
+      width: 32px; height: 3px;
+      background: var(--navy);
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+
+    /* Category list */
+    .cat-list { list-style: none; }
+    .cat-list li {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: .93rem;
+      font-weight: 500;
+      color: var(--navy);
+      transition: color .2s;
+    }
+    .cat-list li:last-child { border-bottom: none; }
+    .cat-list li:hover { color: var(--teal); }
+    .cat-list li span { color: #888; font-weight: 500; }
+
+    /* Brochure downloads */
+    .download-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: color .2s;
+      text-decoration: none;
+    }
+    .download-item:last-of-type { border-bottom: none; }
+    .download-item:hover .dl-label { color: var(--teal); }
+    .dl-icon {
+      width: 48px; height: 48px;
+      background: var(--teal-light);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .dl-icon svg { width: 22px; height: 22px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .dl-label { font-weight: 600; color: var(--navy); font-size: .93rem; }
+
+    /* Help card */
+    .help-card { background: #fff; border-radius: 16px; padding: 28px 24px; border: 1px solid var(--border); }
+    .help-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .help-card .underline { width: 32px; height: 3px; background: var(--navy); border-radius: 2px; margin-bottom: 16px; }
+    .help-card p { font-size: .88rem; line-height: 1.7; color: #667; margin-bottom: 20px; }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--teal-light);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .contact-item:last-child { margin-bottom: 0; }
+    .contact-icon {
+      width: 40px; height: 40px;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-icon svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-info .label { font-size: .75rem; color: #888; margin-bottom: 2px; }
+    .contact-info .value { font-weight: 700; color: var(--navy); font-size: .9rem; }
+
+    /* ── MAIN CONTENT ── */
+    .content-panel {
+      background: #fff;
+      border-radius: 16px;
+      padding: 36px 36px;
+      border: 1px solid var(--border);
+    }
+
+    /* Hero image */
+    .service-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 32px;
+      background: linear-gradient(135deg, #b2d8d8, #d0e8ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .service-img-placeholder {
+      width: 100%;
+      height: 300px;
+      border-radius: 12px;
+      margin-bottom: 32px;
+      background: linear-gradient(135deg, #b2d8d8 0%, #d0e8ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal);
+      font-size: 5rem;
+    }
+
+    .content-panel h2 { font-size: 1.65rem; font-weight: 800; color: var(--navy); margin-bottom: 18px; }
+    .content-panel p { font-size: .95rem; line-height: 1.8; color: #556; margin-bottom: 20px; }
+    .content-panel h4 { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin: 28px 0 14px; }
+
+    .benefit-list { list-style: none; }
+    .benefit-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      margin-bottom: 14px;
+      font-size: .93rem;
+      color: #556;
+      line-height: 1.6;
+    }
+    .check-icon {
+      width: 22px; height: 22px;
+      border: 2px solid var(--teal);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .check-icon svg { width: 12px; height: 12px; stroke: var(--teal); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── SUBSCRIBE BANNER ── */
+    .subscribe-banner {
+      background: var(--teal);
+      border-radius: 20px;
+      padding: 48px 48px;
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .subscribe-banner::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 42%;
+      width: 180px; height: 80px;
+      border-top: 2px dashed rgba(255,255,255,.4);
+      border-right: 2px dashed rgba(255,255,255,.4);
+      border-radius: 0 60px 0 0;
+      transform: translateY(-60%);
+    }
+    .subscribe-banner h3 { font-size: 1.7rem; font-weight: 800; color: #fff; line-height: 1.25; }
+    .subscribe-banner p { color: rgba(255,255,255,.8); font-size: .9rem; margin-top: 10px; }
+
+    .subscribe-form { display: flex; gap: 0; border-radius: 10px; overflow: hidden; }
+    .subscribe-form input {
+      padding: 16px 22px;
+      border: none;
+      font-family: 'Manrope', sans-serif;
+      font-size: .92rem;
+      outline: none;
+      width: 260px;
+      background: #fff;
+    }
+    .subscribe-form button {
+      padding: 16px 24px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: .92rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+    .subscribe-form button:hover { background: #0a1a30; }
+
+    /* ── SCROLL TOP ── */
+    .scroll-top {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 44px; height: 44px;
+      background: var(--teal);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 4px 16px rgba(13,110,110,.3);
+    }
+    .scroll-top svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    footer { background: var(--navy); color: rgba(255,255,255,.85); }
+    .footer-top { padding: 50px 0 20px; display: flex; gap: 30px; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 40px; flex-wrap: wrap; }
+    .footer-contact-item { display: flex; align-items: center; gap: 16px; padding: 0 32px; border-right: 1px solid rgba(255,255,255,.1); flex: 1; min-width: 200px; }
+    .footer-contact-item:last-child { border-right: none; }
+    .fc-icon { width: 48px; height: 48px; background: rgba(255,255,255,.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--accent); flex-shrink: 0; }
+    .fc-text span { font-size: 12px; opacity: .65; display: block; }
+    .fc-text strong { font-size: 15px; font-weight: 700; }
+    .footer-main { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding: 0 0 40px; }
+    .footer-brand .logo { color: #fff; margin-bottom: 16px; display: inline-flex; }
+    .footer-brand p { font-size: 13.5px; line-height: 1.75; opacity: .7; max-width: 240px; margin-bottom: 20px; }
+    .social-links { display: flex; gap: 10px; }
+    .social-link { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.7); font-size: 14px; text-decoration: none; transition: all .3s; }
+    .social-link:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .footer-col h4 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 18px; }
+    .footer-col h4::after { content: ''; display: block; width: 28px; height: 2px; background: var(--accent); margin-top: 8px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { color: rgba(255,255,255,.7); text-decoration: none; font-size: 14px; transition: color .2s; display: flex; align-items: center; gap: 6px; }
+    .footer-col ul li a:hover { color: var(--accent); padding-left: 4px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding: 20px 0; display: flex; align-items: center; justify-content: space-between; font-size: 13px; opacity: .65; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { color: inherit; text-decoration: none; }
+    .footer-bottom-links a:hover { color: var(--accent); }
+
+    @media (max-width: 900px) {
+      .main-wrap { grid-template-columns: 1fr; }
+      .hero-deco.stethoscope { left: 20px; font-size: 48px; }
+      .hero-deco.cross { right: 20px; font-size: 40px; }
+      .subscribe-banner { grid-template-columns: 1fr; gap: 20px; padding: 32px 24px; }
+      .subscribe-form input { width: 200px; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 580px) {
+      .container { padding: 0 20px; }
+      .top-bar-right { display: none; }
+      .nav-links { display: none; }
+      .btn-appointment { display: none; }
+      .footer-main { grid-template-columns: 1fr; }
+      .footer-top { flex-direction: column; }
+      .footer-contact-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,.1); padding: 0 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-left">
+      <span><i class="fas fa-map-marker-alt"></i> 123 Serenity Lane, Suite 101 UK</span>
+      <span><i class="fas fa-envelope"></i> info@carenix.com</span>
+      <span><i class="fas fa-clock"></i> Mon - Fri 8:00 - 6:30</span>
+    </div>
+    <div class="top-bar-right">
+      <div class="search-bar">
+        <input type="text" placeholder="Search...">
+        <i class="fas fa-search"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.2.9 4 2.3 5.3L12 22l3.7-8.7C17.1 12 18 10.2 18 8c0-3.5-2.5-6-6-6zm0 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg></div>
+      CARENIX
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown"><a href="index.html">Main Home</a><a href="about.html">About Home</a><a href="index.html#services">Services Home</a></div>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="service.html" class="active">Service <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown"><a href="service.html">Services</a><a href="servicedetails.html" class="active">Service Details</a></div>
+      </li>
+      <li><a href="index.html#portfolio">Page <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown"><a href="ourdoctors.html">Our Doctors</a><a href="index.html#testimonials">Testimonials</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a></div>
+      </li>
+      <li><a href="blog.html">Blog <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown"><a href="blog.html">Blog</a><a href="blogdetails.html">Blog Details</a></div>
+      </li>
+      <li><a href="#footer">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="ourdoctors.html" class="btn-appointment">Book Appointment <i class="fas fa-arrow-up-right-from-square" style="font-size:12px;"></i></a>
+      <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="mobile-menu-inner">
+    <div class="mobile-close"><button onclick="document.getElementById('mobileMenu').classList.remove('open')"><i class="fas fa-times"></i></button></div>
+    <ul class="mobile-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="ourdoctors.html">Our Doctors</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="#footer">Contact</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-deco stethoscope">🩺</div>
+  <div class="hero-deco cross">✛</div>
+  <div class="hero-deco diamond"></div>
+  <div class="hero-content">
+    <h1>Services Details</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">›</span>
+      <span class="current">Services Details</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAIN LAYOUT ── -->
+<div class="main-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- Service Categories -->
+    <div class="sidebar-card">
+      <h3>Service Categories</h3>
+      <div class="underline"></div>
+      <ul class="cat-list">
+        <li onclick="location.href='service.html'">Cataract Evaluation <span>(12)</span></li>
+        <li onclick="location.href='service.html'">Contact Lens Fitting <span>(8)</span></li>
+        <li onclick="location.href='service.html'">Dry Eye Treatment <span>(15)</span></li>
+        <li onclick="location.href='service.html'">Pediatric Eye Care <span>(10)</span></li>
+        <li onclick="location.href='service.html'">Glaucoma Surgery <span>(17)</span></li>
+        <li onclick="location.href='service.html'">Glaucoma &amp; Cornea <span>(9)</span></li>
+      </ul>
+    </div>
+
+    <!-- Brochure -->
+    <div class="sidebar-card">
+      <h3>Brochure</h3>
+      <div class="underline"></div>
+      <a class="download-item" href="#">
+        <div class="dl-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+        </div>
+        <span class="dl-label">Download PDF File</span>
+      </a>
+      <a class="download-item" href="#">
+        <div class="dl-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+        </div>
+        <span class="dl-label">Download Word File</span>
+      </a>
+    </div>
+
+    <!-- Needs Help -->
+    <div class="help-card">
+      <h3>Needs Any Help?</h3>
+      <div class="underline"></div>
+      <p>Our Client care managers are on call 24/7 to answer your questions representative or submit a business inquiry online.</p>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="contact-info">
+          <div class="label">Phone Number</div>
+          <div class="value">+1 800 555 0199</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-info">
+          <div class="label">Email Address</div>
+          <div class="value">info@example.com</div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div>
+    <div class="content-panel" id="contentPanel">
+      <!-- filled by JS -->
+    </div>
+
+    <!-- Subscribe Banner -->
+    <div class="subscribe-banner">
+      <div>
+        <h3>Subscribe &amp; Join<br>With Us Now !</h3>
+        <p>Get free suggestion for carenix for the future</p>
+      </div>
+      <div class="subscribe-form">
+        <input type="email" placeholder="Enter Address"/>
+        <button>Subscribe Now ➤</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-contact-item"><div class="fc-icon"><i class="fas fa-phone"></i></div><div class="fc-text"><span>Have Any Question?</span><strong>+1 234 467 88</strong></div></div>
+      <div class="footer-contact-item"><div class="fc-icon"><i class="fas fa-envelope"></i></div><div class="fc-text"><span>Send Email</span><strong>info@carenix.com</strong></div></div>
+    </div>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.2.9 4 2.3 5.3L12 22l3.7-8.7C17.1 12 18 10.2 18 8c0-3.5-2.5-6-6-6zm0 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" fill="white"/></svg></div>CARENIX</a>
+        <p>Providing compassionate, expert eye care to help you see life clearly at every stage.</p>
+        <div class="social-links"><a href="#" class="social-link"><i class="fab fa-instagram"></i></a><a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-link"><i class="fab fa-x-twitter"></i></a><a href="#" class="social-link"><i class="fab fa-pinterest-p"></i></a></div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="ourdoctors.html">Our Doctors</a></li><li><a href="service.html">Services</a></li><li><a href="#footer">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Our Services</h4><ul><li><a href="servicedetails.html?id=1">Cataract Evaluation</a></li><li><a href="servicedetails.html?id=2">Contact Lens Fitting</a></li><li><a href="servicedetails.html?id=3">Dry Eye Treatment</a></li><li><a href="servicedetails.html?id=4">Pediatric Eye Care</a></li><li><a href="servicedetails.html?id=5">Glaucoma Surgery</a></li></ul></div>
+      <div class="footer-col"><h4>Opening Hours</h4><ul><li><a href="#">Monday - Friday: 8:00am - 4:00pm</a></li><li><a href="#">Saturday: 8:00am - 12:00pm</a></li><li><a href="#">Sunday: 8:00am - 10:00am</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>Copyright 2026 Carenix All Rights Reserved</span>
+      <div class="footer-bottom-links"><a href="#">Terms and Conditions</a><a href="#">Privacy Policy</a></div>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+  const services = {
+    1: {
+      title: "Cataract Evaluation",
+      emoji: "👁️",
+      body: `
+        <p>Gubergren sit et facilisis eirmod ut in takimata sanctus ipsum est diam duo eirmod ipsum tempor takimata stet. Diam ullamcorper mazim clita sit est consetetur ut sed commodo duis lorem sea ut nihil esse dolore. Iusto kasd diam at luptatum dolores sea duo quis laoreet sit sed commodo. Duo voluptua ipsum qui accumsan aliquyam lorem accusam euismod sit lorem tempor in ipsum.</p>
+        <p>There are many variations of passages of Lorem Ipsum available, but majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, there are many variations available, but majority have suffered alteration in some form.</p>
+        <h4>Comprehensive eye exams</h4>
+        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
+        <p>Minim nihil molestie sed no no soluta nonumy nonumy tempor velit sit kasd clita. Voluptua vel erat vero et lorem tempor nulla. Dolor dolores sanctus eros justo accusam soluta aliquyam gubergren luptatum duo consetetur esse aliquyam diam sit diam.</p>
+        <p>Sanctus dolore et voluptua sea diam diam no vero consequat praesent. Dolore dolor dolore dolore amet nisl at. Dolore vel dolor dolores accusam. Vero veniam qui vero et kasd voluptua esse sit dolores sit at.</p>
+        <h4>The benefits of Cataract Evaluation</h4>
+        <ul class="benefit-list">
+          <li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Percent of market capitalization outside of top 10 largest companies</li>
+          <li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Account capitalization and outstanding domestic private debt securities to GDP</li>
+          <li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Volatility (standard deviation / average) of stock price index, sovereign bond index</li>
+          <li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Turnover of bonds (private, public) on securities exchange</li>
+          <li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Concentration ratio with standardised measures (Gini or HHI) Financial stability</li>
+        </ul>
+        <p>Et amet est takimata erat adipiscing dolore invidunt diam eu dolor sed sit. Dolore et erat rebum no lorem et. Ut lorem dignissim nostrud aliquyam. Elitr vulputate diam et sed invidunt in tempor lorem accusam dolores gubergren no.</p>
+      `
+    },
+    2: { title: "Contact Lens Fitting", emoji: "🔍", body: `<p>Professional contact lens fitting services tailored to your unique eye shape and vision needs. Our specialists ensure the most comfortable and accurate fit for daily, extended, or specialty lenses.</p><h4>What we offer</h4><ul class="benefit-list"><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Comprehensive corneal mapping and measurement</li><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Trial lens fitting with on-site evaluation</li><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Specialty lenses for irregular corneas</li><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Follow-up care and adjustments included</li></ul>` },
+    3: { title: "Dry Eye Treatment", emoji: "💧", body: `<p>Advanced dry eye therapy using the latest diagnostic tools and treatment protocols. We address the root causes of dry eye syndrome for lasting relief.</p><h4>Treatment options</h4><ul class="benefit-list"><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Meibomian gland expression therapy</li><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Intense pulsed light (IPL) treatment</li><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Prescription eye drop management</li><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Nutritional and lifestyle counseling</li></ul>` },
+    4: { title: "Pediatric Eye Care", emoji: "👶", body: `<p>Gentle and thorough eye care for children of all ages. Early detection of vision problems is critical for healthy development and academic success.</p><h4>Our pediatric services</h4><ul class="benefit-list"><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Infant and toddler vision screening</li><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Amblyopia (lazy eye) diagnosis and treatment</li><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Strabismus evaluation and management</li><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Myopia control programs</li></ul>` },
+    5: { title: "Glaucoma Surgery", emoji: "🔬", body: `<p>State-of-the-art glaucoma surgical procedures performed by fellowship-trained specialists. We offer minimally invasive options as well as traditional surgeries.</p><h4>Surgical options</h4><ul class="benefit-list"><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Trabeculectomy and tube shunt procedures</li><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>MIGS (Minimally Invasive Glaucoma Surgery)</li><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Laser trabeculoplasty (SLT)</li><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Post-surgical monitoring and care</li></ul>` },
+    6: { title: "Glaucoma & Cornea", emoji: "🌐", body: `<p>Comprehensive management of both glaucoma and corneal diseases in one clinic. Our dual-specialty approach ensures coordinated care for complex cases.</p><h4>Combined care benefits</h4><ul class="benefit-list"><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Corneal transplantation services</li><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Keratoconus diagnosis and cross-linking</li><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Coordinated glaucoma-cornea management</li><li><span class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Advanced imaging and diagnostics</li></ul>` }
+  };
+
+  // Get service id from URL param, default to 1
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id')) || 1;
+  const svc = services[id] || services[1];
+
+  document.title = `${svc.title} - Carenix Eye Care`;
+
+  document.getElementById('contentPanel').innerHTML = `
+    <div class="service-img-placeholder">${svc.emoji}</div>
+    <h2>${svc.title}</h2>
+    ${svc.body}
+  `;
+</script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carenix - Eye Health Care</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-left">
+      <span><i class="fas fa-map-marker-alt"></i> 123 Serenity Lane, Suite 101 UK</span>
+      <span><i class="fas fa-envelope"></i> info@carenix.com</span>
+      <span><i class="fas fa-clock"></i> Mon - Fri 8:00 â€“ 6:30</span>
+    </div>
+    <div class="top-bar-right">
+      <div class="search-bar">
+        <input type="text" id="topSearch" placeholder="Search...">
+        <i class="fas fa-search" onclick="handleSearch()"></i>
+      </div>
+      <div class="cart-btn">
+        <i class="fas fa-shopping-cart" style="font-size:17px;"></i>
+        <span>Cart</span>
+        <span class="cart-badge">10</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="#" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.2.9 4 2.3 5.3L12 22l3.7-8.7C17.1 12 18 10.2 18 8c0-3.5-2.5-6-6-6zm0 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg></div>
+      CARENIX
+    </a>
+    <ul class="nav-links">
+      <li><a href="#hero" class="active">Home <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown"><a href="#hero">Main Home</a><a href="about.html">About Home</a><a href="#services">Services Home</a></div>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+
+      <li><a href="service.html">Service <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <a href="service.html">Services</a>
+          <a href="servicedetails.html">Service Details</a>
+        </div>
+      </li>
+
+      <!-- âœ… Page dropdown â€” Our Doctors â†’ ourdoctors.html -->
+      <li><a href="#portfolio">Page <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <a href="ourdoctors.html">Our Doctors</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </li>
+
+      <li><a href="blog.html">Blog <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <a href="blog.html">Blog</a>
+          <a href="blogdetails.html">Blog Details</a>
+        </div>
+      </li>
+
+      <li><a href="#footer">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="btn-appointment" onclick="openBooking(event)">Book Appointment <i class="fas fa-arrow-up-right-from-square" style="font-size:12px;"></i></a>
+      <button class="hamburger" onclick="openMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- âœ… Mobile menu â€” Our Doctors link added -->
+<div class="mobile-menu" id="mobileMenu" onclick="closeMobileMenuOutside(event)">
+  <div class="mobile-menu-inner">
+    <div class="mobile-close"><button onclick="closeMobileMenu()"><i class="fas fa-times"></i></button></div>
+    <ul class="mobile-nav">
+      <li><a href="#hero" onclick="closeMobileMenu()">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="servicedetails.html">Service Details</a></li>
+      <li><a href="ourdoctors.html">Our Doctors</a></li>
+      <li><a href="#portfolio" onclick="closeMobileMenu()">Portfolio</a></li>
+      <li><a href="#testimonials" onclick="closeMobileMenu()">Testimonials</a></li>
+      <li><a href="#pricing" onclick="closeMobileMenu()">Pricing</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="blogdetails.html">Blog Details</a></li>
+      <li><a href="#footer" onclick="closeMobileMenu()">Contact</a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="booking-page" id="bookingPage">
+  <div class="booking-header">
+    <div class="container">
+      <a href="#" class="logo"><div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.2.9 4 2.3 5.3L12 22l3.7-8.7C17.1 12 18 10.2 18 8c0-3.5-2.5-6-6-6zm0 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" fill="white"/></svg></div>CARENIX</a>
+      <button class="booking-close" onclick="closeBooking()"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+  <div class="booking-body">
+    <div class="container">
+      <div class="booking-form-side">
+        <div id="bookingForm">
+          <div class="booking-steps"><div class="step-dot active"></div><div class="step-dot active"></div><div class="step-dot"></div></div>
+          <h2>Book an Appointment</h2>
+          <p class="sub">Fill in your details and we'll confirm your visit shortly.</p>
+          <p class="form-section-title"><i class="fas fa-user" style="color:var(--primary);margin-right:6px;"></i> Personal Information</p>
+          <div class="form-row">
+            <div class="form-group"><label>Full Name *</label><input type="text" id="bName" placeholder="Your full name" required></div>
+            <div class="form-group"><label>Email Address *</label><input type="email" id="bEmail" placeholder="you@email.com" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Phone Number *</label><input type="tel" id="bPhone" placeholder="+1 234 567 890" required></div>
+            <div class="form-group"><label>Age *</label><input type="number" id="bAge" placeholder="Your age" min="1" max="120" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Gender *</label><select id="bGender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
+            <div class="form-group"><label>Location / City *</label><input type="text" id="bLocation" placeholder="Your city or area" required></div>
+          </div>
+          <div class="field-action"><button type="button" class="btn-small-direction" onclick="openDirectionsFromBooking()"><i class="fas fa-location-arrow"></i> Get directions from this location</button></div>
+          <p class="form-section-title"><i class="fas fa-hospital" style="color:var(--primary);margin-right:6px;"></i> Department</p>
+          <div class="dept-grid">
+            <button class="dept-btn" onclick="selectDept(this)">Cataract</button>
+            <button class="dept-btn" onclick="selectDept(this)">Contact Lens</button>
+            <button class="dept-btn" onclick="selectDept(this)">Dry Eye</button>
+            <button class="dept-btn" onclick="selectDept(this)">Pediatric</button>
+            <button class="dept-btn" onclick="selectDept(this)">Glaucoma</button>
+            <button class="dept-btn" onclick="selectDept(this)">Retina</button>
+          </div>
+          <p class="form-section-title"><i class="fas fa-user-doctor" style="color:var(--primary);margin-right:6px;"></i> Choose Doctor</p>
+          <div class="doctor-select-grid">
+            <div class="doctor-option" onclick="selectDoctor(this,'Dr. Laurence Olivier')"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&q=80" alt=""><div class="doctor-option-info"><h5>Dr. Laurence Olivier</h5><span>Optegra Eye</span></div></div>
+            <div class="doctor-option" onclick="selectDoctor(this,'Dr. Catherine Denuve')"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=100&q=80" alt=""><div class="doctor-option-info"><h5>Dr. Catherine Denuve</h5><span>Lens Replacement</span></div></div>
+            <div class="doctor-option" onclick="selectDoctor(this,'Dr. James Morrison')"><img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=100&q=80" alt=""><div class="doctor-option-info"><h5>Dr. James Morrison</h5><span>Retina Specialist</span></div></div>
+            <div class="doctor-option" onclick="selectDoctor(this,'Dr. Sarah Mitchell')"><img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=100&q=80" alt=""><div class="doctor-option-info"><h5>Dr. Sarah Mitchell</h5><span>Glaucoma Surgery</span></div></div>
+          </div>
+          <p class="form-section-title"><i class="fas fa-calendar" style="color:var(--primary);margin-right:6px;"></i> Appointment Details</p>
+          <div class="form-row">
+            <div class="form-group"><label>Preferred Date *</label><input type="date" id="bDate" required></div>
+            <div class="form-group"><label>Preferred Time *</label><select id="bTime" required><option value="">Select time</option><option>08:00 AM</option><option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option></select></div>
+          </div>
+          <div class="form-group"><label>Message / Symptoms (Optional)</label><textarea id="bMessage" placeholder="Describe your symptoms or reason for visit..."></textarea></div>
+          <button class="btn-submit" onclick="submitBooking()"><i class="fas fa-calendar-check"></i> Confirm Appointment</button>
+        </div>
+        <div class="booking-success" id="bookingSuccess">
+          <div class="success-icon"><i class="fas fa-circle-check"></i></div>
+          <h2>Appointment Confirmed!</h2>
+          <p>Thank you! Your appointment has been successfully booked. Our team will contact you shortly to confirm your visit.</p>
+          <div class="success-details" id="successDetails"></div>
+          <button class="btn-submit" onclick="closeBooking()" style="max-width:300px;margin:0 auto;"><i class="fas fa-home"></i> Back to Home</button>
+        </div>
+      </div>
+      <div class="booking-image-side">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80" alt="Eye examination" style="height:600px;">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="service-modal-overlay" id="serviceModal">
+  <div class="service-modal">
+    <button class="modal-close" onclick="closeServiceModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-icon" id="modalIcon"></div>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <p class="modal-desc" id="modalDesc"></p>
+    <ul class="modal-features" id="modalFeatures"></ul>
+    <button class="modal-book-btn" onclick="closeServiceModal();openBooking(event)"><i class="fas fa-calendar-check"></i> Book Appointment</button>
+  </div>
+</div>
+
+<section class="hero" id="hero">
+  <i class="fas fa-stethoscope hero-shape hero-stethoscope"></i>
+  <span class="hero-shape hero-rings"></span>
+  <span class="hero-shape hero-plus"></span>
+  <span class="hero-shape hero-square"></span>
+  <div class="container">
+    <div class="hero-content">
+      <div class="badge"><i class="fas fa-shield-halved"></i> Welcome Carenix</div>
+      <h1>Your eye health<br>our priority</h1>
+      <p>Experience healthcare you can rely on. Our compassionate and skilled team is committed to providing you with exceptional care, ensuring your well-being is always our top priority.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" onclick="openBooking(event)">Book Appointment <i class="fas fa-arrow-right"></i></a>
+        <a href="service.html" class="btn-outline">Our Services <i class="fas fa-arrow-up-right-from-square" style="font-size:12px;"></i></a>
+      </div>
+    </div>
+    <div class="hero-images anim" style="animation-delay:.2s;">
+      <div class="hero-img-main"><img src="assets/hero-reference.jpg" alt="Eye diagnostic exam"></div>
+      <div class="hero-img-sm top"><img src="assets/hero-reference.jpg" alt="Optical lenses"></div>
+      <div class="hero-img-sm bottom"><img src="assets/hero-reference.jpg" alt="Optometrist holding glasses"></div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feat-card pink anim">
+        <div class="feat-icon"><svg width="60" height="60" viewBox="0 0 64 64" fill="none"><rect x="8" y="12" width="34" height="40" rx="4" stroke="#0d5c4e" stroke-width="2.2" fill="none"/><line x1="14" y1="24" x2="36" y2="24" stroke="#0d5c4e" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="32" x2="36" y2="32" stroke="#0d5c4e" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="40" x2="28" y2="40" stroke="#0d5c4e" stroke-width="2" stroke-linecap="round"/><circle cx="42" cy="42" r="10" fill="#0d5c4e" stroke="white" stroke-width="2"/><path d="M38 42 L41 45 L46 39" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+        <h3>Book Appointment</h3>
+        <p>Choose a date and time that works for you we'll take care of the rest.</p>
+        <a href="#" class="feat-link" onclick="openBooking(event)">Request An Appointment<span class="arrow-circle"><i class="fas fa-arrow-right"></i></span></a>
+      </div>
+      <div class="feat-card teal anim" style="animation-delay:.15s;">
+        <div class="feat-icon"><svg width="60" height="60" viewBox="0 0 64 64" fill="none"><circle cx="28" cy="22" r="12" stroke="#0d5c4e" stroke-width="2.2" fill="none"/><circle cx="28" cy="22" r="5" stroke="#0d5c4e" stroke-width="2" fill="none"/><path d="M10 52c0-10 8-17 18-17s18 7 18 17" stroke="#0d5c4e" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="50" cy="38" r="8" stroke="#0d5c4e" stroke-width="2" fill="none"/><path d="M47 38h6M50 35v6" stroke="#0d5c4e" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Qualified Doctors</h3>
+        <p>Our team of expert doctors ensures top-quality treatment every time.</p>
+        <a href="ourdoctors.html" class="feat-link">View All Doctor<span class="arrow-circle"><i class="fas fa-arrow-right"></i></span></a>
+      </div>
+      <div class="feat-card yellow anim" style="animation-delay:.3s;">
+        <div class="feat-icon"><svg width="60" height="60" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="18" stroke="#0d5c4e" stroke-width="2.2" fill="none"/><text x="24" y="36" font-size="11" fill="#0d5c4e" font-weight="bold">24h</text><path d="M32 14v4M32 46v4M14 32h4M46 32h4" stroke="#0d5c4e" stroke-width="2" stroke-linecap="round"/><circle cx="44" cy="20" r="7" fill="#0d5c4e"/><path d="M41 20 L43.5 22.5 L47 18" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></div>
+        <h3>24/7 Services</h3>
+        <p>24/7 care you can count on anybody, anytime, anywhere.</p>
+        <a href="#footer" class="feat-link">Contact Us<span class="arrow-circle"><i class="fas fa-arrow-right"></i></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-intro anim">
+      <div class="section-label"><i class="fas fa-shield-halved"></i> About Us</div>
+      <h2 class="section-title">Personalized Vision Care With A Patient First Approach</h2>
+      <p class="section-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem voluptates modi omnis dolore et mollitia dolorem alias voluptatibus tempora soluta ut officia ullam magnam obcaecati accusantium.</p>
+    </div>
+    <div class="about-image about-image-left anim" style="animation-delay:.1s;" role="img" aria-label="Doctor applying eye drops during an eye exam"></div>
+    <div class="about-content anim" style="animation-delay:.2s;">
+      <div class="about-features">
+        <div class="about-feat"><div class="about-feat-icon"><i class="fas fa-eye"></i></div><div><h4>Personalized eye exams</h4><p>There are many variations of passages of Lorem Ipsum in the form with injected humour.</p></div></div>
+        <div class="about-feat"><div class="about-feat-icon"><i class="fas fa-bolt"></i></div><div><h4>Chronic eye conditions</h4><p>There are many variations of passages of Lorem Ipsum in the form with injected humour.</p></div></div>
+        <div class="about-feat"><div class="about-feat-icon"><i class="fas fa-chart-line"></i></div><div><h4>Based vision planning</h4><p>There are many variations of passages of Lorem Ipsum in the form with injected humour.</p></div></div>
+      </div>
+      <a href="about.html" class="btn-more">More About Us <i class="fas fa-arrow-up-right-from-square" style="font-size:12px;"></i></a>
+    </div>
+    <div class="about-image about-image-right anim" style="animation-delay:.3s;" role="img" aria-label="Patient during eye examination"></div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-left"><div class="section-label"><i class="fas fa-shield-halved"></i> Our Services</div><h2 class="section-title">Best Explore Our Wellness<br>Services</h2></div>
+      <div class="section-header-right"><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem voluptates modi omnis dolore et mollitia dolorem alias voluptatibus tempora soluta ut officia ullam magnam obcaecati accusantium.</p></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card anim" data-service-card data-service-index="0" onclick="openServiceModal('cataract')"><div class="service-icon"><div class="service-icon-inner"><i class="far fa-eye"></i></div></div><h3>Cataract Evaluation</h3><p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout</p><a href="#" class="service-link" onclick="event.stopPropagation();openServiceModal('cataract')">More Details <i class="fas fa-arrow-right"></i></a></div>
+      <div class="service-card anim" data-service-card data-service-index="1" style="animation-delay:.1s;" onclick="openServiceModal('lens')"><div class="service-icon"><div class="service-icon-inner"><i class="fas fa-eye-low-vision"></i></div></div><h3>Contact Lens Fitting</h3><p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout</p><a href="#" class="service-link" onclick="event.stopPropagation();openServiceModal('lens')">More Details <i class="fas fa-arrow-right"></i></a></div>
+      <div class="service-card anim" data-service-card data-service-index="2" style="animation-delay:.2s;" onclick="openServiceModal('dryeye')"><div class="service-icon"><div class="service-icon-inner"><i class="far fa-eye"></i></div></div><h3>Dry Eye Treatment</h3><p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout</p><a href="#" class="service-link" onclick="event.stopPropagation();openServiceModal('dryeye')">More Details <i class="fas fa-arrow-right"></i></a></div>
+      <div class="service-card anim" data-service-card data-service-index="3" onclick="openServiceModal('pediatric')"><div class="service-icon"><div class="service-icon-inner"><i class="fas fa-child"></i></div></div><h3>Pediatric Eye Care</h3><p>Gentle and specialized eye care for children, ensuring healthy vision development from an early age.</p><a href="#" class="service-link" onclick="event.stopPropagation();openServiceModal('pediatric')">More Details <i class="fas fa-arrow-right"></i></a></div>
+      <div class="service-card anim" data-service-card data-service-index="4" style="animation-delay:.1s;" onclick="openServiceModal('glaucoma')"><div class="service-icon"><div class="service-icon-inner"><i class="fas fa-stethoscope"></i></div></div><h3>Glaucoma Surgery</h3><p>Expert glaucoma management and surgical options to protect your optic nerve and preserve long-term vision.</p><a href="#" class="service-link" onclick="event.stopPropagation();openServiceModal('glaucoma')">More Details <i class="fas fa-arrow-right"></i></a></div>
+      <div class="service-card anim" data-service-card data-service-index="5" style="animation-delay:.2s;" onclick="openServiceModal('retina')"><div class="service-icon"><div class="service-icon-inner"><i class="fas fa-microscope"></i></div></div><h3>Retina Checkup</h3><p>Thorough retinal exams using advanced imaging to detect and treat retinal diseases at the earliest stage.</p><a href="#" class="service-link" onclick="event.stopPropagation();openServiceModal('retina')">More Details <i class="fas fa-arrow-right"></i></a></div>
+    </div>
+    <div class="service-dots" aria-label="Service carousel controls">
+      <button class="service-dot active" type="button" aria-label="Show services 1 to 3" onclick="setServiceSlide(0)"></button>
+      <button class="service-dot" type="button" aria-label="Show services 2 to 4" onclick="setServiceSlide(1)"></button>
+      <button class="service-dot" type="button" aria-label="Show services 3 to 5" onclick="setServiceSlide(2)"></button>
+      <button class="service-dot" type="button" aria-label="Show services 4 to 6" onclick="setServiceSlide(3)"></button>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="container">
+    <div class="why-content anim">
+      <div class="section-label"><i class="fas fa-shield-halved"></i> Why Choose Us</div>
+      <h2 class="section-title">Compassion And Expertise,<br>Perfectly Combined</h2>
+      <p class="section-text">We blend genuine care with clinical excellence to provide a uniquely supportive eye care experience.</p>
+      <div class="why-features">
+        <div class="why-feat"><div class="why-feat-icon"><i class="fas fa-eye-dropper"></i></div><h4>Patient centered</h4><p>Your comfort and outcomes are at the heart of every decision we make.</p></div>
+        <div class="why-feat"><div class="why-feat-icon"><i class="fas fa-bell"></i></div><h4>Emergency support</h4><p>Round-the-clock emergency care when your vision needs urgent attention.</p></div>
+      </div>
+      <div class="why-checks">
+        <div class="why-check"><i class="fas fa-circle-check"></i> Strategic eye care planning</div>
+        <div class="why-check"><i class="fas fa-circle-check"></i> Highly skilled medical team</div>
+        <div class="why-check"><i class="fas fa-circle-check"></i> Advanced imaging technology</div>
+        <div class="why-check"><i class="fas fa-circle-check"></i> Insurance-friendly billing</div>
+      </div>
+    </div>
+    <div class="why-images anim" style="animation-delay:.2s;">
+      <div class="why-img-top"><img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=600&q=85" alt="Eye specialist with child"></div>
+      <div class="why-img-bottom"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=85" alt="Eye examination"></div>
+      <div class="about-circle"></div>
+      <div class="about-circle-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="inline-appointment" id="quick-appointment">
+  <div class="container">
+    <div class="inline-appointment-doctor" role="img" aria-label="Smiling Carenix doctor"></div>
+    <div class="inline-appointment-panel">
+      <div class="section-label"><i class="fas fa-shield-heart"></i> Book Appointment</div>
+      <h2>Book An Appointment</h2>
+      <form class="inline-appointment-form" onsubmit="submitInlineAppointment(event)">
+        <input type="text" id="quickName" placeholder="Name" required>
+        <input type="email" id="quickEmail" placeholder="Email" required>
+        <input type="tel" id="quickPhone" placeholder="Phone Number" required>
+        <div class="inline-field"><label for="quickDoctorSelect">Choose Doctor</label><select id="quickDoctorSelect" required><option value="">Choose Doctor</option><option>Dr. Laurence Olivier</option><option>Dr. Catherine Denuve</option><option>Dr. James Morrison</option><option>Dr. Sarah Mitchell</option></select></div>
+        <div class="inline-field"><label for="quickAppointmentDate">Appointment Date</label><input type="date" id="quickAppointmentDate" required></div>
+        <button type="submit">Book Appointment <i class="fas fa-arrow-up-right-from-square" style="font-size:14px;"></i></button>
+        <div class="inline-appointment-note" id="quickAppointmentNote"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-left"><div class="section-label"><i class="fas fa-shield-halved"></i> Our Portfolio</div><h2 class="section-title">Explore Our Showcase Of<br>Featured Works</h2></div>
+      <div class="section-header-right"><p>From preventive care to specialized treatments, our wide range of services is designed to support your health at every stage.</p></div>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-card anim"><img src="https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?w=800&q=85" alt="Transitions Lenses"><div class="portfolio-overlay"><h3>Transitions Lenses</h3><div class="portfolio-tags"><span class="portfolio-tag">Laser Eye Surgery</span><span class="portfolio-tag">Retina Checkup</span></div></div><div class="portfolio-arrow"><i class="fas fa-arrow-right"></i></div></div>
+      <div class="portfolio-card anim" style="animation-delay:.1s;"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=85" alt="Visual Impairment"><div class="portfolio-overlay"><h3>Visual Impairment</h3><div class="portfolio-tags"><span class="portfolio-tag">Glaucoma Surgery</span><span class="portfolio-tag">Vision Correction</span></div></div><div class="portfolio-arrow"><i class="fas fa-arrow-right"></i></div></div>
+      <div class="portfolio-card anim" style="animation-delay:.2s;"><img src="https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?w=800&q=85" alt="Cochrane Eyes"><div class="portfolio-overlay"><h3>Cochrane Eyes &amp; Vision</h3><div class="portfolio-tags"><span class="portfolio-tag">Cataract Surgery</span><span class="portfolio-tag">Vision Correction</span></div></div><div class="portfolio-arrow"><i class="fas fa-arrow-right"></i></div></div>
+      <div class="portfolio-card anim" style="animation-delay:.3s;"><img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=85" alt="Computerized Eye Exam"><div class="portfolio-overlay"><h3>Computerized Eye Exam</h3><div class="portfolio-tags"><span class="portfolio-tag">Laser Eye Surgery</span><span class="portfolio-tag">Oculoplastic Surgery</span></div></div><div class="portfolio-arrow"><i class="fas fa-arrow-right"></i></div></div>
+    </div>
+    <div class="portfolio-cta"><p>From preventive care to specialized treatments, our wide range of services is designed to support your health at every stage.</p><a href="#testimonials" class="btn-portfolio">View All Portfolio <i class="fas fa-arrow-up-right-from-square" style="font-size:12px;"></i></a></div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="testi-image anim">
+      <img src="assets/portfolio-testimonials.jpg" alt="Doctor with patient">
+      <button class="review-badge" type="button" onclick="nextTestimonial()"><span class="num">2K+</span> <span class="label">Review</span><div class="review-stars">â­â­â­â­â­</div></button>
+    </div>
+    <div class="testi-content anim" style="animation-delay:.2s;">
+      <div class="section-label"><i class="fas fa-shield-halved"></i> Our Testimonials</div>
+      <h2 class="section-title">What Our Patient Think<br>About Services</h2>
+      <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-quote-right quote-icon"></i></div>
+      <p class="testi-text" id="testiText">Doctean is the best medical in the world I have great experience with them the provide authentic results &amp; have the best environment the inside here. I highly recommend them.</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Ava Lee" id="testiAvatar">
+        <div><h4 id="testiName">Ava Lee</h4><span id="testiRole">Head of Operations</span></div>
+      </div>
+      <div class="testi-dots"><div class="dot active" onclick="setTesti(0)"></div><div class="dot" onclick="setTesti(1)"></div><div class="dot" onclick="setTesti(2)"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="ticker-icon"><i class="fas fa-shield-halved"></i></span> Emergency</span>
+    <span class="ticker-item"><span class="ticker-icon"><i class="fas fa-shield-halved"></i></span> Online Consultation</span>
+    <span class="ticker-item"><span class="ticker-icon"><i class="fas fa-shield-halved"></i></span> Book Appointment</span>
+    <span class="ticker-item"><span class="ticker-icon"><i class="fas fa-shield-halved"></i></span> Quality Eyecare</span>
+    <span class="ticker-item"><span class="ticker-icon"><i class="fas fa-shield-halved"></i></span> Health Services</span>
+    <span class="ticker-item"><span class="ticker-icon"><i class="fas fa-shield-halved"></i></span> Emergency</span>
+    <span class="ticker-item"><span class="ticker-icon"><i class="fas fa-shield-halved"></i></span> Online Consultation</span>
+    <span class="ticker-item"><span class="ticker-icon"><i class="fas fa-shield-halved"></i></span> Book Appointment</span>
+    <span class="ticker-item"><span class="ticker-icon"><i class="fas fa-shield-halved"></i></span> Quality Eyecare</span>
+    <span class="ticker-item"><span class="ticker-icon"><i class="fas fa-shield-halved"></i></span> Health Services</span>
+  </div>
+</div>
+
+<section class="doctors" id="doctors">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-left"><div class="section-label"><i class="fas fa-shield-halved"></i> Our Doctor</div><h2 class="section-title">Meet Our Expert Eye<br>Specialists</h2></div>
+      <div class="section-header-right"><p>Our board-certified ophthalmologists and optometrists bring decades of combined experience to deliver world-class vision care.</p></div>
+    </div>
+    <div class="doctors-grid">
+      <div class="doctor-main anim"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=85" alt="Lead Doctor"></div>
+      <div class="doctors-list">
+        <!-- âœ… Each doctor card links to ourdoctors.html -->
+        <div class="doctor-card anim" onclick="location.href='ourdoctors.html'"><div class="doctor-avatar"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=120&q=80" alt="Dr. Laurence Olivier"></div><div class="doctor-info"><h4>Dr. Laurence Olivier</h4><span>Optegra Eye</span></div></div>
+        <div class="doctor-card anim" style="animation-delay:.1s;" onclick="location.href='ourdoctors.html'"><div class="doctor-avatar"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=120&q=80" alt="Dr. Catherine Denuve"></div><div class="doctor-info"><h4>Dr. Catherine Denuve</h4><span>Lens Replacement</span></div></div>
+        <div class="doctor-card anim" style="animation-delay:.15s;" onclick="location.href='ourdoctors.html'"><div class="doctor-avatar"><img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=120&q=80" alt="Dr. James Morrison"></div><div class="doctor-info"><h4>Dr. James Morrison</h4><span>Retina Specialist</span></div></div>
+        <div class="doctor-card anim" style="animation-delay:.2s;" onclick="location.href='ourdoctors.html'"><div class="doctor-avatar"><img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=120&q=80" alt="Dr. Sarah Mitchell"></div><div class="doctor-info"><h4>Dr. Sarah Mitchell</h4><span>Glaucoma Surgery</span></div></div>
+        <div class="doctor-card anim" style="animation-delay:.25s;" onclick="location.href='ourdoctors.html'"><div class="doctor-avatar"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=120&q=80" alt="Dr. Robert Chen"></div><div class="doctor-info"><h4>Dr. Robert Chen</h4><span>Cataract Surgery</span></div></div>
+        <div class="doctor-card anim" style="animation-delay:.3s;" onclick="location.href='ourdoctors.html'"><div class="doctor-avatar"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=120&q=80" alt="Dr. Priya Sharma"></div><div class="doctor-info"><h4>Dr. Priya Sharma</h4><span>Pediatric Eye Care</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner" id="facilities">
+  <div class="cta-banner-img"><img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=1400&q=85" alt="Eye care clinic"></div>
+  <div class="cta-banner-bg"></div>
+  <div class="container">
+    <div class="section-label"><i class="fas fa-shield-halved"></i> Get In Touch</div>
+    <h2>Best Eye Care &amp; Health Clinic Near Your City</h2>
+    <p>Our compassionate team is ready to provide exceptional eye care. Schedule your visit today and experience the difference.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-white" onclick="openBooking(event)"><i class="fas fa-calendar"></i> Get Appointment</a>
+      <a href="service.html" class="btn-outline-white">Explore More <i class="fas fa-arrow-up-right-from-square" style="font-size:12px;"></i></a>
+      <div class="play-btn" onclick="alert('Video player would open here')"><i class="fas fa-play"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-left anim">
+      <div class="section-label"><i class="fas fa-shield-halved"></i> FAQ's</div>
+      <h2 class="section-title">Clear Answers To Your<br>Questions</h2>
+      <p class="section-text">We know you may have questions about your eye health. Here are the most common questions our patients ask.</p>
+      <div class="faq-img"><img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=600&q=85" alt="Eye examination"></div>
+    </div>
+    <div class="faq-right anim" style="animation-delay:.2s;">
+      <div class="faq-item active"><div class="faq-q" onclick="toggleFaq(this)">How often should I get my eyes checked? <i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Adults should have a comprehensive eye exam every one to two years. Children need their first exam at 6 months, then at age 3, before starting school, and every two years thereafter.</div></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can regular screen use harm my eyes? <i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Extended screen time can cause digital eye strain. The 20-20-20 rule helps: every 20 minutes, look at something 20 feet away for 20 seconds.</div></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I know if I need glasses or contacts? <i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Signs include squinting, headaches after reading, or blurred vision. A comprehensive eye exam is the definitive way to determine your need for vision correction.</div></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What are common signs of serious eye problems? <i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Warning signs include sudden vision loss, flashing lights, new floaters, eye pain, redness, or double vision. Any of these warrant an immediate visit to an eye specialist.</div></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Are contact lenses better than glasses? <i class="fas fa-plus"></i></div><div class="faq-a"><div class="faq-a-inner">Neither is universally better â€” it depends on lifestyle, comfort preference, and eye health. Many patients use both.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:16px;"><div class="section-label" style="display:inline-flex;"><i class="fas fa-shield-halved"></i> Plans &amp; Pricing</div></div>
+    <h2 class="section-title" style="text-align:center;margin-bottom:40px;">Affordable Plans For Every Need</h2>
+    <div class="pricing-toggle">
+      <button class="toggle-btn active" onclick="setToggle(this,'monthly')">Monthly</button>
+      <button class="toggle-btn" onclick="setToggle(this,'yearly')">Yearly</button>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card anim"><div class="price-name">Individual Plans</div><div style="display:flex;align-items:baseline;gap:2px;margin-bottom:6px;"><div class="price-amount" id="p1">$30</div><div class="price-period">/Monthly</div></div><div class="price-desc">This plan includes online consultation options for all users</div><hr class="price-divider"><div class="price-includes">What's included?</div><ul class="price-list"><li><i class="fas fa-circle-check"></i> Routine Checkups</li><li><i class="fas fa-circle-check"></i> Medical Specialist</li><li><i class="fas fa-circle-check"></i> Nutritional Guidance</li><li><i class="fas fa-circle-check"></i> Professional Consultation</li><li><i class="fas fa-circle-check"></i> Online Booking</li><li><i class="fas fa-circle-check"></i> Emergency Care</li></ul><button class="btn-plan" onclick="openBooking(event)">Choose Plan <i class="fas fa-arrow-up-right-from-square" style="font-size:11px;"></i></button></div>
+      <div class="price-card featured anim" style="animation-delay:.15s;"><span class="price-badge">Popular</span><div class="price-name">Family Plans</div><div style="display:flex;align-items:baseline;gap:2px;margin-bottom:6px;"><div class="price-amount" id="p2">$70</div><div class="price-period" style="color:rgba(255,255,255,.7);">/Monthly</div></div><div class="price-desc">This plan includes online consultation options for all users</div><hr class="price-divider"><div class="price-includes">What's included?</div><ul class="price-list"><li><i class="fas fa-circle-check"></i> Routine Checkups</li><li><i class="fas fa-circle-check"></i> Medical Specialist</li><li><i class="fas fa-circle-check"></i> Nutritional Guidance</li><li><i class="fas fa-circle-check"></i> Professional Consultation</li><li><i class="fas fa-circle-check"></i> Online Booking</li><li><i class="fas fa-circle-check"></i> Emergency Care</li></ul><button class="btn-plan" onclick="openBooking(event)">Choose Plan <i class="fas fa-arrow-up-right-from-square" style="font-size:11px;"></i></button></div>
+      <div class="price-card anim" style="animation-delay:.3s;"><div class="price-name">Group Plans</div><div style="display:flex;align-items:baseline;gap:2px;margin-bottom:6px;"><div class="price-amount" id="p3">$90</div><div class="price-period">/Monthly</div></div><div class="price-desc">This plan includes online consultation options for all users</div><hr class="price-divider"><div class="price-includes">What's included?</div><ul class="price-list"><li><i class="fas fa-circle-check"></i> Routine Checkups</li><li><i class="fas fa-circle-check"></i> Medical Specialist</li><li><i class="fas fa-circle-check"></i> Nutritional Guidance</li><li><i class="fas fa-circle-check"></i> Professional Consultation</li><li><i class="fas fa-circle-check"></i> Online Booking</li><li><i class="fas fa-circle-check"></i> Emergency Care</li></ul><button class="btn-plan" onclick="openBooking(event)">Choose Plan <i class="fas fa-arrow-up-right-from-square" style="font-size:11px;"></i></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="blog" id="blog">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:16px;"><div class="section-label" style="display:inline-flex;"><i class="fas fa-shield-halved"></i> Blog &amp; Article</div></div>
+    <h2 class="section-title" style="text-align:center;margin-bottom:40px;">Update With Our Latest<br>Trends &amp; Insights</h2>
+    <div class="blog-grid">
+      <div class="blog-card anim"><div class="blog-meta"><span><i class="fas fa-user"></i> Admin</span><span><i class="fas fa-calendar"></i> Jan 14, 2026</span></div><h3>How do Inherited Retinal Diseases Happen?</h3><div class="blog-img"><img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=500&q=85" alt="Retinal disease"></div><p class="blog-excerpt">Understanding the genetic basis of inherited retinal diseases and what they mean for your vision health and family planning.</p><a href="blogdetails.html" class="blog-link">More Details <i class="fas fa-arrow-right"></i></a></div>
+      <div class="blog-card anim" style="animation-delay:.15s;"><div class="blog-meta"><span><i class="fas fa-user"></i> Admin</span><span><i class="fas fa-calendar"></i> Jan 15, 2026</span></div><h3>Protect your eyes from dust and disease</h3><div class="blog-img"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&q=85" alt="Eye protection"></div><p class="blog-excerpt">Simple everyday habits and protective measures to shield your eyes from environmental hazards and common infections.</p><a href="blogdetails.html" class="blog-link">More Details <i class="fas fa-arrow-right"></i></a></div>
+      <div class="blog-card anim" style="animation-delay:.3s;"><div class="blog-meta"><span><i class="fas fa-user"></i> Admin</span><span><i class="fas fa-calendar"></i> Jan 17, 2026</span></div><h3>We're ready to enhance your clear vision</h3><div class="blog-img"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=85" alt="Clear vision"></div><p class="blog-excerpt">Discover our comprehensive range of vision enhancement services and how our specialists can help you see life more clearly.</p><a href="blogdetails.html" class="blog-link">More Details <i class="fas fa-arrow-right"></i></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="subscribe">
+  <div class="container">
+    <div class="subscribe-box">
+      <div class="subscribe-text"><h2>Subscribe &amp; Join<br>With Us Now!</h2><p>Get free suggestions for Carenix for the future</p></div>
+      <div class="subscribe-arrow">&#8599;</div>
+      <div class="subscribe-form"><input type="email" id="subEmail" placeholder="Enter Address"><button onclick="handleSubscribe()">Subscribe Now <i class="fas fa-paper-plane"></i></button></div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-contact-item"><div class="fc-icon"><i class="fas fa-phone"></i></div><div class="fc-text"><span>Have Any Question?</span><strong>+1 234 467 88</strong></div></div>
+      <div class="footer-contact-item"><div class="fc-icon"><i class="fas fa-envelope"></i></div><div class="fc-text"><span>Send Email</span><strong>info@carenix.com</strong></div></div>
+    </div>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="#" class="logo"><div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.2.9 4 2.3 5.3L12 22l3.7-8.7C17.1 12 18 10.2 18 8c0-3.5-2.5-6-6-6zm0 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" fill="white"/></svg></div>CARENIX</a>
+        <p>Providing compassionate, expert eye care to help you see life clearly at every stage.</p>
+        <div class="social-links"><a href="#" class="social-link"><i class="fab fa-instagram"></i></a><a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-link"><i class="fab fa-x-twitter"></i></a><a href="#" class="social-link"><i class="fab fa-pinterest-p"></i></a></div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#hero">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="ourdoctors.html">Our Doctors</a></li><li><a href="service.html">Services</a></li><li><a href="#footer">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Our Services</h4><ul><li><a href="service.html">Cataract Evaluation</a></li><li><a href="service.html">Contact Lens Fitting</a></li><li><a href="service.html">Dry Eye Treatment</a></li><li><a href="service.html">Pediatric Eye Care</a></li><li><a href="service.html">Glaucoma Surgery</a></li></ul></div>
+      <div class="footer-col"><h4>Opening Hours</h4><ul><li><a href="#">Monday â€“ Friday: 8:00am â€“ 4:00pm</a></li><li><a href="#">Saturday: 8:00am â€“ 12:00pm</a></li><li><a href="#">Sunday: 8:00am â€“ 10:00am</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>Â© Copyright 2026 Carenix All Rights Reserved</span>
+      <div class="footer-bottom-links"><a href="#">Terms and Conditions</a><a href="#">Privacy Policy</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function openMobileMenu(){document.getElementById('mobileMenu').classList.add('open')}
+function closeMobileMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+function closeMobileMenuOutside(e){if(e.target===document.getElementById('mobileMenu'))closeMobileMenu()}
+function handleSearch(){const q=document.getElementById('topSearch').value.trim();if(q)alert('Search: '+q)}
+document.getElementById('topSearch').addEventListener('keydown',e=>{if(e.key==='Enter')handleSearch()});
+function toggleFaq(el){const item=el.parentElement;const isActive=item.classList.contains('active');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('active'));if(!isActive)item.classList.add('active')}
+const prices={monthly:['$30','$70','$90'],yearly:['$288','$672','$864']};
+function setToggle(btn,mode){document.querySelectorAll('.toggle-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('p1').textContent=prices[mode][0];document.getElementById('p2').textContent=prices[mode][1];document.getElementById('p3').textContent=prices[mode][2];document.querySelectorAll('.price-period').forEach(p=>p.textContent=mode==='monthly'?'/Monthly':'/Yearly')}
+const testis=[{text:"Doctean is the best medical in the world I have great experience with them the provide authentic results & have the best environment. I highly recommend them.",name:"Ava Lee",role:"Head of Operations",img:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80"},{text:"The team at Carenix is incredibly skilled and compassionate. My cataract surgery was a seamless experience and my vision is better than ever.",name:"Michael Torres",role:"Patient",img:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80"},{text:"I brought my daughter here for her first eye exam and the pediatric team was absolutely wonderful. I wouldn't trust anyone else with our family's vision.",name:"Sarah Johnson",role:"Parent",img:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80"}];
+function setTesti(i){const t=testis[i];document.getElementById('testiText').textContent=t.text;document.getElementById('testiName').textContent=t.name;document.getElementById('testiRole').textContent=t.role;document.getElementById('testiAvatar').src=t.img;document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('active',i===j))}
+let testiIdx=0;
+function nextTestimonial(){testiIdx=(testiIdx+1)%testis.length;setTesti(testiIdx)}
+setInterval(()=>{testiIdx=(testiIdx+1)%testis.length;setTesti(testiIdx)},5000);
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12});
+document.querySelectorAll('.anim').forEach(el=>observer.observe(el));
+const sections=document.querySelectorAll('section[id],footer[id]');
+const navLinks=document.querySelectorAll('.nav-links>li>a');
+window.addEventListener('scroll',()=>{let current='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100)current=s.getAttribute('id')});navLinks.forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+current)a.classList.add('active')})});
+const CLINIC_ADDRESS='123 Serenity Lane, Suite 101, London, UK';
+function getDirectionsUrl(origin){const destination=encodeURIComponent(CLINIC_ADDRESS);if(!origin)return`https://maps.google.com/?q=${destination}`;return`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${destination}`}
+function openBooking(e,locationValue=''){if(e)e.preventDefault();document.getElementById('bookingPage').classList.add('open');document.getElementById('bookingForm').style.display='block';document.getElementById('bookingSuccess').classList.remove('show');if(locationValue)document.getElementById('bLocation').value=locationValue;document.body.style.overflow='hidden';window.scrollTo(0,0)}
+function submitInlineAppointment(e){e.preventDefault();const name=document.getElementById('quickName').value.trim();const email=document.getElementById('quickEmail').value.trim();const phone=document.getElementById('quickPhone').value.trim();const doctor=document.getElementById('quickDoctorSelect').value;const date=document.getElementById('quickAppointmentDate').value;const note=document.getElementById('quickAppointmentNote');if(!name||!email||!phone||!doctor||!date){note.textContent='Please complete all appointment fields.';note.classList.add('show');return}note.classList.remove('show');openBooking(null);document.getElementById('bName').value=name;document.getElementById('bEmail').value=email;document.getElementById('bPhone').value=phone;document.getElementById('bDate').value=date;selectedDoctor=doctor;document.querySelectorAll('.doctor-option').forEach(option=>{const title=option.querySelector('h5');option.classList.toggle('selected',title&&title.textContent===doctor)})}
+function closeBooking(){document.getElementById('bookingPage').classList.remove('open');document.body.style.overflow=''}
+let selectedDoctor='',selectedDept='';
+function selectDoctor(el,name){document.querySelectorAll('.doctor-option').forEach(d=>d.classList.remove('selected'));el.classList.add('selected');selectedDoctor=name}
+function selectDept(el){document.querySelectorAll('.dept-btn').forEach(d=>d.classList.remove('selected'));el.classList.add('selected');selectedDept=el.textContent}
+function openDirectionsFromBooking(){const location=document.getElementById('bLocation').value.trim();if(!location){alert('Please enter your location first.');return}window.open(getDirectionsUrl(location),'_blank')}
+function submitBooking(){const name=document.getElementById('bName').value.trim();const email=document.getElementById('bEmail').value.trim();const phone=document.getElementById('bPhone').value.trim();const age=document.getElementById('bAge').value.trim();const gender=document.getElementById('bGender').value;const location=document.getElementById('bLocation').value.trim();const date=document.getElementById('bDate').value;const time=document.getElementById('bTime').value;if(!name||!email||!phone||!age||!gender||!location||!date||!time){alert('Please fill in all required fields.');return}if(!selectedDoctor){alert('Please select a doctor.');return}const details=`<div class="success-detail-row"><span>Name</span><span>${name}</span></div><div class="success-detail-row"><span>Email</span><span>${email}</span></div><div class="success-detail-row"><span>Phone</span><span>${phone}</span></div><div class="success-detail-row"><span>Doctor</span><span>${selectedDoctor}</span></div><div class="success-detail-row"><span>Department</span><span>${selectedDept||'General'}</span></div><div class="success-detail-row"><span>Date</span><span>${date}</span></div><div class="success-detail-row"><span>Time</span><span>${time}</span></div><div class="success-detail-row"><span>Location</span><span>${location}</span></div>`;document.getElementById('successDetails').innerHTML=details;document.getElementById('bookingForm').style.display='none';document.getElementById('bookingSuccess').classList.add('show')}
+function setServiceSlide(index){const cards=document.querySelectorAll('[data-service-card]');const dots=document.querySelectorAll('.service-dot');cards.forEach(card=>{const cardIndex=Number(card.dataset.serviceIndex);card.style.display=cardIndex>=index&&cardIndex<index+3?'block':'none'});dots.forEach((dot,dotIndex)=>dot.classList.toggle('active',dotIndex===index))}
+setServiceSlide(0);
+const serviceData={cataract:{icon:'<i class="fas fa-eye" style="color:var(--primary);font-size:28px;"></i>',title:'Cataract Evaluation',desc:"A cataract is a clouding of the eye's natural lens. Our comprehensive evaluation uses advanced diagnostic technology to assess severity and determine the most suitable treatment.",features:['Slit-lamp biomicroscopy examination','Optical biometry for precise IOL calculations','Contrast sensitivity and glare testing','Macular OCT to rule out co-existing pathology','Counselling on monofocal, multifocal, and toric implant options','Minimal-incision phacoemulsification surgery']},lens:{icon:'<i class="fas fa-glasses" style="color:var(--primary);font-size:28px;"></i>',title:'Contact Lens Fitting',desc:'Our experienced optometrists offer professional fitting services for a full range of contact lens types including soft, rigid gas-permeable, multifocal, and specialty lenses.',features:['Corneal topography and curvature mapping','Trial lens selection and assessment','Scleral lenses for irregular corneas','Multifocal lenses for presbyopia','Detailed hygiene and wear schedule instruction','Free follow-up visits within the first month']},dryeye:{icon:'<i class="fas fa-droplet" style="color:var(--primary);font-size:28px;"></i>',title:'Dry Eye Treatment',desc:'We offer a stepwise, evidence-based approach to dry eye management tailored to the root cause of your condition.',features:['Meibomian gland assessment and imaging','LipiFlow or IPL thermal pulsation therapy','Prescription anti-inflammatory eye drops','Autologous serum tears for severe cases','Punctal occlusion to conserve natural tears','Personalised nutrition and lifestyle plan']},pediatric:{icon:'<i class="fas fa-child" style="color:var(--primary);font-size:28px;"></i>',title:'Pediatric Eye Care',desc:"Our pediatric specialists create a calm, child-friendly environment and use age-appropriate testing methods to ensure accurate assessment.",features:['Vision screening from 6 months of age','Amblyopia (lazy eye) detection and patching therapy','Strabismus (squint) assessment and treatment','Myopia control programmes','School vision readiness evaluations','Cycloplegic refraction for precise prescriptions']},glaucoma:{icon:'<i class="fas fa-stethoscope" style="color:var(--primary);font-size:28px;"></i>',title:'Glaucoma Surgery',desc:'We offer the full spectrum of glaucoma care from medical management to minimally invasive and conventional surgery.',features:['24-hour intraocular pressure monitoring','Visual field and optic nerve fibre analysis','SLT laser trabeculoplasty','MIGS procedures (iStent, Hydrus)','Trabeculectomy and tube-shunt surgery','Personalised long-term monitoring programme']},retina:{icon:'<i class="fas fa-microscope" style="color:var(--primary);font-size:28px;"></i>',title:'Retina Checkup',desc:'Regular retinal examinations are vital to detect conditions like diabetic retinopathy, macular degeneration, and retinal tears before they cause permanent damage.',features:['Wide-field digital fundus photography','Spectral-domain OCT and OCT-Angiography','Fluorescein and ICG angiography','Anti-VEGF injections for wet AMD','Laser photocoagulation for retinal breaks','Diabetic retinopathy grading and surveillance']}};
+function openServiceModal(key){const d=serviceData[key];document.getElementById('modalIcon').innerHTML=d.icon;document.getElementById('modalTitle').textContent=d.title;document.getElementById('modalDesc').textContent=d.desc;document.getElementById('modalFeatures').innerHTML=d.features.map(f=>`<li><i class="fas fa-circle-check"></i> ${f}</li>`).join('');document.getElementById('serviceModal').classList.add('open')}
+function closeServiceModal(){document.getElementById('serviceModal').classList.remove('open')}
+document.getElementById('serviceModal').addEventListener('click',function(e){if(e.target===this)closeServiceModal()});
+function handleSubscribe(){const email=document.getElementById('subEmail').value.trim();if(!email||!email.includes('@')){alert('Please enter a valid email address.');return}alert("Thank you for subscribing! We'll keep you updated with the latest from Carenix.");document.getElementById('subEmail').value=''}
+</script>
+</body>
+</html>

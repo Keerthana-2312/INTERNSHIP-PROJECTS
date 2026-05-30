@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - Carenix Eye Health Care</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{--primary:#0d5c4e;--primary-dark:#0a4a3e;--accent:#17a589;--navy:#0d2240;--navy-light:#1a3455;--text-dark:#0d2240;--text-gray:#6b7280;--bg-light:#f0faf7;--bg-card1:#fdf0f0;--bg-card2:#e8f6f5;--bg-card3:#fefae8;--white:#ffffff;--border:#e5e7eb;--orange:#e07b54;--star:#f59e0b}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Manrope',sans-serif;color:var(--text-dark);background:#fff;overflow-x:hidden}
+.top-bar{background:var(--navy);color:#fff;padding:10px 0;font-size:13px}
+.top-bar .container{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.top-bar-left{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.top-bar-left span{display:flex;align-items:center;gap:7px;opacity:.9}
+.top-bar-left i{color:var(--accent);font-size:13px}
+.top-bar-right{display:flex;align-items:center;gap:14px}
+.top-bar-right .search-bar{display:flex;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:5px 12px;gap:8px}
+.top-bar-right .search-bar input{background:none;border:none;color:#fff;outline:none;font-size:13px;width:140px}
+.top-bar-right .search-bar input::placeholder{color:rgba(255,255,255,.6)}
+.top-bar-right .search-bar i{color:rgba(255,255,255,.7);cursor:pointer}
+.cart-btn{display:flex;align-items:center;gap:6px;color:#fff;font-size:13px;cursor:pointer;position:relative}
+.cart-badge{background:var(--accent);color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center;position:absolute;top:-8px;right:-8px}
+.navbar{background:#fff;padding:0;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:var(--navy);text-decoration:none}
+.logo-icon{width:40px;height:40px;background:var(--navy);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:24px;height:24px;fill:#fff}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links>li{position:relative}
+.nav-links>li>a{display:flex;align-items:center;gap:4px;padding:10px 14px;color:var(--text-dark);text-decoration:none;font-weight:600;font-size:14.5px;transition:color .2s;border-radius:6px}
+.nav-links>li>a:hover,.nav-links>li>a.active{color:var(--primary)}
+.nav-links>li>a i{font-size:11px;transition:transform .2s}
+.nav-links>li:hover>a i{transform:rotate(180deg)}
+.dropdown{display:none;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 36px rgba(0,0,0,.12);min-width:180px;padding:8px 0;z-index:999;animation:dropIn .2s ease}
+@keyframes dropIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.dropdown a{display:flex;align-items:center;gap:10px;padding:10px 18px;color:var(--text-dark);text-decoration:none;font-size:14px;font-weight:500;transition:all .2s}
+.dropdown a:hover{background:var(--bg-light);color:var(--primary);padding-left:22px}
+.nav-links>li:hover .dropdown{display:block}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.btn-appointment{background:var(--primary);color:#fff;padding:11px 22px;border-radius:8px;border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;transition:all .3s;text-decoration:none}
+.btn-appointment:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(13,92,78,.3)}
+.hamburger{width:42px;height:42px;border:1.5px solid var(--border);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;background:none;padding:0;display:none}
+.hamburger span{width:18px;height:2px;background:var(--text-dark);display:block;border-radius:2px}
+.container{max-width:1280px;margin:0 auto;padding:0 32px}
+
+/* PAGE HERO BANNER */
+.page-banner{background:linear-gradient(135deg,#d4fff7 0%,#dff8ff 52%,#f6fff9 100%);padding:60px 0;text-align:center;position:relative;overflow:hidden}
+.page-banner::before{content:'';position:absolute;inset:0;background:repeating-radial-gradient(circle at left bottom,rgba(13,92,78,.08) 0 1px,transparent 1px 20px);opacity:.28;pointer-events:none}
+.page-banner .container{position:relative;z-index:1}
+.breadcrumb{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:var(--text-gray);margin-bottom:16px}
+.breadcrumb a{color:var(--primary);text-decoration:none;font-weight:600}
+.breadcrumb i{font-size:11px}
+.page-banner h1{font-size:52px;font-weight:800;color:var(--navy);margin-bottom:14px}
+.page-banner p{color:#4b5563;font-size:17px;max-width:560px;margin:0 auto;line-height:1.7}
+
+/* SECTION LABEL */
+.section-label{display:inline-flex;align-items:center;gap:8px;background:rgba(13,92,78,.08);border:1px solid rgba(13,92,78,.15);color:var(--primary);padding:7px 16px;border-radius:6px;font-size:13px;font-weight:600;margin-bottom:20px}
+.section-title{font-size:38px;font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:18px}
+.section-text{color:var(--text-gray);font-size:15px;line-height:1.75;margin-bottom:30px}
+
+/* ---- IMAGE 1: ABOUT MISSION ---- */
+.about-mission{padding:80px 0;background:#fff}
+.about-mission .container{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.mission-left .section-title{font-size:44px;line-height:1.15;max-width:420px}
+.mission-right p{color:#374151;font-size:15.5px;line-height:1.8;margin-bottom:22px}
+.mission-features{display:flex;flex-direction:column;gap:28px;margin-top:32px}
+.mission-feat{display:flex;align-items:flex-start;gap:20px}
+.mission-feat-icon{width:64px;height:64px;background:#d9f8fb;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mission-feat-icon img{width:36px;height:36px;object-fit:contain}
+.mission-feat-icon svg{width:32px;height:32px}
+.mission-feat h4{font-size:19px;font-weight:800;color:#0b0b0b;margin-bottom:6px}
+.mission-feat p{font-size:14.5px;color:#4f4f4f;line-height:1.6;margin:0}
+
+/* ---- IMAGE 2: DOCTORS ---- */
+.about-doctors{padding:80px 0;background:#f7f8fc}
+.about-doctors .section-header{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-bottom:48px}
+.about-doctors .section-title{margin-bottom:0}
+.doctors-desc{color:var(--text-gray);font-size:15px;line-height:1.7;align-self:end;padding-bottom:4px}
+.doctors-4grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.doc-card{border-radius:16px;overflow:hidden;position:relative;background:#fce4ec;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.doc-card:nth-child(2){background:#e8e0f0}
+.doc-card:nth-child(3){background:#e3e8f5}
+.doc-card:nth-child(4){background:#e0f2f5}
+.doc-card:hover{transform:translateY(-6px);box-shadow:0 18px 48px rgba(0,0,0,.12)}
+.doc-card-img{height:300px;overflow:hidden;position:relative}
+.doc-card-img img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .4s}
+.doc-card:hover .doc-card-img img{transform:scale(1.06)}
+.doc-rating{position:absolute;top:14px;left:14px;background:#fff;border-radius:20px;padding:5px 12px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#1a1a1a;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.doc-rating i{color:var(--star);font-size:13px}
+.doc-share{position:absolute;bottom:14px;right:14px;width:40px;height:40px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;transition:background .2s}
+.doc-card:hover .doc-share{background:var(--accent)}
+.doc-info{padding:16px 18px 20px}
+.doc-info h4{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.doc-info span{font-size:13px;color:var(--text-gray)}
+
+/* ---- IMAGE 3: STATS + TESTIMONIALS HEADING ---- */
+.stats-bar{background:var(--navy);border-radius:20px;padding:50px 60px;margin:0 0 80px;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat-item{text-align:center;border-right:1px solid rgba(255,255,255,.12);padding:0 20px}
+.stat-item:last-child{border-right:none}
+.stat-item .num{font-size:52px;font-weight:800;color:#fff;display:block;line-height:1}
+.stat-item .label{font-size:15px;color:rgba(255,255,255,.7);margin-top:10px;font-weight:500}
+
+.testimonials-intro{text-align:center;padding:0 0 60px}
+.testimonials-intro .section-label{margin-bottom:16px}
+.testimonials-intro .section-title{font-size:42px;max-width:560px;margin:0 auto 16px}
+.testimonials-intro .section-text{max-width:600px;margin:0 auto}
+
+/* ---- IMAGE 4: TESTIMONIAL CARDS ---- */
+.testi-cards-section{padding:0 0 80px}
+.testi-slider{position:relative}
+.testi-track{display:grid;grid-template-columns:1fr 1fr;gap:24px;transition:opacity .4s}
+.testi-card{background:#f8f9fb;border-radius:16px;padding:32px;border:1.5px solid var(--border);transition:all .3s}
+.testi-card:hover{box-shadow:0 12px 36px rgba(0,0,0,.08);transform:translateY(-4px)}
+.testi-stars{display:flex;align-items:center;gap:4px;margin-bottom:16px}
+.testi-stars i{color:var(--primary);font-size:16px}
+.testi-quote-icon{float:right;color:#d1d5db;font-size:28px}
+.testi-card h4{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.testi-card p{font-size:14px;color:var(--text-gray);line-height:1.7;margin-bottom:22px}
+.testi-author{display:flex;align-items:center;gap:14px}
+.testi-author img{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--border)}
+.testi-author-info h5{font-size:14.5px;font-weight:800;color:var(--navy)}
+.testi-author-info span{font-size:12.5px;color:var(--text-gray)}
+.testi-dots{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:36px}
+.tdot{width:8px;height:8px;border-radius:50%;background:#d1d5db;cursor:pointer;transition:all .3s}
+.tdot.active{width:22px;border-radius:4px;background:var(--navy);height:8px;border:none}
+.tdot-ring{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--navy);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tdot-ring-inner{width:8px;height:8px;border-radius:50%;background:var(--navy)}
+
+/* ---- IMAGE 5: FAQ ---- */
+.about-faq{padding:80px 0;background:#fff}
+.about-faq .container{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.faq-left .section-label{margin-bottom:20px}
+.faq-left .section-title{font-size:42px;max-width:400px;margin-bottom:20px}
+.faq-left .section-text{max-width:400px}
+.faq-img{border-radius:16px;overflow:hidden;height:320px;margin-top:28px}
+.faq-img img{width:100%;height:100%;object-fit:cover}
+.faq-list{display:flex;flex-direction:column;gap:12px}
+.faq-item{border:1.5px solid var(--border);border-radius:12px;overflow:hidden;transition:all .3s}
+.faq-item.active{border-color:var(--navy)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;cursor:pointer;font-weight:600;font-size:15px;color:var(--text-dark);background:#fff;transition:background .2s;gap:12px}
+.faq-item.active .faq-q{background:var(--navy);color:#fff}
+.faq-q-icon{width:30px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--text-gray)}
+.faq-item.active .faq-q-icon{color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.active .faq-a{max-height:300px}
+.faq-a-inner{padding:18px 22px;background:var(--navy);color:rgba(255,255,255,.85);font-size:14px;line-height:1.75}
+
+/* ---- IMAGE 6: PARTNERS ---- */
+.partners{padding:80px 0;background:#f7f8fc}
+.partners .container{text-align:center}
+.partners .section-label{margin-bottom:16px}
+.partners .section-title{font-size:40px;margin-bottom:48px}
+.partners-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;align-items:center}
+.partner-logo{background:#fff;border-radius:12px;padding:24px 28px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--border);transition:all .3s;height:80px}
+.partner-logo:hover{border-color:var(--accent);box-shadow:0 6px 20px rgba(13,165,137,.12);transform:translateY(-3px)}
+.partner-logo svg{height:28px;width:auto}
+.partner-logo img{max-height:32px;width:auto;filter:grayscale(1) opacity(.6);transition:filter .3s}
+.partner-logo:hover img{filter:grayscale(0) opacity(1)}
+.partner-text{font-size:17px;font-weight:800;color:#1a1a2e;letter-spacing:-0.3px;display:flex;align-items:center;gap:8px}
+.partner-dot{width:22px;height:22px;border-radius:50%;background:#1a1a2e;display:flex;align-items:center;justify-content:center}
+.partner-dot::after{content:'';width:10px;height:10px;background:#fff;border-radius:50%}
+.partner-asterisk{color:#1a1a2e;font-size:13px;vertical-align:super}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.85);position:relative;overflow:hidden}
+footer .container{position:relative;z-index:1}
+.footer-top{padding:50px 0 20px;display:flex;gap:30px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:40px;flex-wrap:wrap}
+.footer-contact-item{display:flex;align-items:center;gap:16px;padding:0 32px;border-right:1px solid rgba(255,255,255,.1);flex:1;min-width:200px}
+.footer-contact-item:last-child{border-right:none}
+.fc-icon{width:48px;height:48px;background:rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--accent);flex-shrink:0}
+.fc-text span{font-size:12px;opacity:.65;display:block}
+.fc-text strong{font-size:15px;font-weight:700}
+.footer-main{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding:0 0 40px}
+.footer-brand .logo{color:#fff;margin-bottom:16px;display:inline-flex}
+.footer-brand p{font-size:13.5px;line-height:1.75;opacity:.7;max-width:240px;margin-bottom:20px}
+.social-links{display:flex;gap:10px}
+.social-link{width:36px;height:36px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font-size:14px;text-decoration:none;transition:all .3s}
+.social-link:hover{background:var(--primary);border-color:var(--primary);color:#fff}
+.footer-col h4{font-size:15px;font-weight:700;color:#fff;margin-bottom:18px;position:relative}
+.footer-col h4::after{content:'';display:block;width:28px;height:2px;background:var(--accent);margin-top:8px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{color:rgba(255,255,255,.7);text-decoration:none;font-size:14px;transition:color .2s;display:flex;align-items:center;gap:6px}
+.footer-col ul li a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;display:flex;align-items:center;justify-content:space-between;font-size:13px;opacity:.65;flex-wrap:wrap;gap:12px}
+.footer-bottom-links{display:flex;gap:20px}
+.footer-bottom-links a{color:inherit;text-decoration:none}
+.footer-bottom-links a:hover{color:var(--accent)}
+
+/* SCROLL BACK TO TOP */
+.back-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;cursor:pointer;text-decoration:none;transition:all .3s;z-index:999}
+.back-top:hover{background:var(--primary-dark);transform:translateY(-3px)}
+
+@media(max-width:1040px){
+  .about-mission .container{grid-template-columns:1fr;gap:40px}
+  .about-doctors .section-header{grid-template-columns:1fr}
+  .doctors-4grid{grid-template-columns:repeat(2,1fr)}
+  .about-faq .container{grid-template-columns:1fr;gap:40px}
+  .partners-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-main{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .page-banner h1{font-size:38px}
+  .testi-track{grid-template-columns:1fr}
+  .stats-bar{grid-template-columns:repeat(2,1fr);padding:36px 28px}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.12);padding:16px 0}
+  .stat-item:nth-child(odd){border-right:1px solid rgba(255,255,255,.12)}
+  .doctors-4grid{grid-template-columns:repeat(2,1fr)}
+  .partners-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .container{padding:0 20px}
+  .doctors-4grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-left">
+      <span><i class="fas fa-map-marker-alt"></i> 123 Serenity Lane, Suite 101 UK</span>
+      <span><i class="fas fa-envelope"></i> info@carenix.com</span>
+      <span><i class="fas fa-clock"></i> Mon - Fri 8:00 – 6:30</span>
+    </div>
+    <div class="top-bar-right">
+      <div class="search-bar">
+        <input type="text" placeholder="Search...">
+        <i class="fas fa-search"></i>
+      </div>
+      <div class="cart-btn">
+        <i class="fas fa-shopping-cart" style="font-size:17px;"></i>
+        <span>Cart</span>
+        <span class="cart-badge">10</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.2.9 4 2.3 5.3L12 22l3.7-8.7C17.1 12 18 10.2 18 8c0-3.5-2.5-6-6-6zm0 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg></div>
+      CARENIX
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown"><a href="index.html">Main Home</a><a href="about.html">About Home</a></div>
+      </li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li><a href="index.html#services">Service <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown"><a href="index.html#services">Cataract Evaluation</a><a href="index.html#services">Contact Lens Fitting</a><a href="index.html#services">Dry Eye Treatment</a><a href="index.html#services">Glaucoma Surgery</a><a href="index.html#services">Pediatric Eye Care</a></div>
+      </li>
+      <li><a href="index.html#portfolio">Page <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown"><a href="#doctors">Our Doctors</a><a href="#testimonials">Testimonials</a><a href="#faq">FAQ</a><a href="#partners">Partners</a></div>
+      </li>
+      <li><a href="index.html#blog">Blog <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown"><a href="index.html#blog">Latest Articles</a><a href="index.html#blog">Eye Health Tips</a></div>
+      </li>
+      <li><a href="index.html#footer">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="index.html#appointment" class="btn-appointment">Book Appointment <i class="fas fa-arrow-up-right-from-square" style="font-size:12px;"></i></a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE BANNER -->
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>About Us</span>
+    </div>
+    <h1>About Carenix</h1>
+    <p>Committed to delivering exceptional eye care with advanced technology and a compassionate team dedicated to your vision health.</p>
+  </div>
+</section>
+
+<!-- SECTION 1: ABOUT MISSION (Image 001) -->
+<section class="about-mission">
+  <div class="container">
+    <div class="mission-left">
+      <div class="section-label"><i class="fas fa-shield-heart"></i> About Us</div>
+      <h2 class="section-title">We're On A Mission To Change View Of Eye.</h2>
+    </div>
+    <div class="mission-right">
+      <p>It doesn't matter how organized you are — a surplus of toys will always ensure your house is a mess waiting to happen. Fortunately, getting kids on board with the idea of ditching their stuff is a lot easier than it sounds.</p>
+      <p>Maecenas quis viverra metus, et efficitur ligula. Nam congue augue et ex congue, sed luctus lectus congue. Integer convallis condimentum sem. Duis elementum tortor eget condimentum tempor. Praesent sollicitudin lectus ut pharetra pulvinar.</p>
+      <p>There are many variations of pass of lorem ipsum available but the majority have suffered alteration in some form. Injected humour randomised words which don't look even slightly believable you need to be sure there isn't anything embarrassing. Praesent arcu gravida vehicula est node maecenas loreet.</p>
+      <div class="mission-features">
+        <div class="mission-feat">
+          <div class="mission-feat-icon" style="background:#d9f8fb;">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="32" height="32" rx="4" stroke="#0d5c4e" stroke-width="2.5" fill="none"/>
+              <line x1="16" y1="24" x2="22" y2="30" stroke="#0d5c4e" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="22" y1="30" x2="32" y2="18" stroke="#0d5c4e" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="16" y1="18" x2="28" y2="18" stroke="#0d5c4e" stroke-width="2" stroke-linecap="round"/>
+              <line x1="16" y1="22" x2="20" y2="22" stroke="#0d5c4e" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Personalized Eye Exams</h4>
+            <p>There are many variations of pasrsfgses of Lorem Ipsum btmred ine form injected humour.</p>
+          </div>
+        </div>
+        <div class="mission-feat">
+          <div class="mission-feat-icon" style="background:#fce4ec;">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="24" r="14" stroke="#0d5c4e" stroke-width="2.5" fill="none"/>
+              <circle cx="24" cy="24" r="6" stroke="#0d5c4e" stroke-width="2.5" fill="none"/>
+              <path d="M10 24 Q17 14 24 24 Q31 34 38 24" stroke="#e07b54" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="36" cy="12" r="5" stroke="#0d5c4e" stroke-width="2" fill="none"/>
+              <path d="M33 9 L39 15 M39 9 L33 15" stroke="#0d5c4e" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Chronic Eye Conditions</h4>
+            <p>There are many variations of pasrsfgses of Lorem Ipsum btmred ine form injected humour.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: DOCTORS (Image 002) -->
+<section class="about-doctors" id="doctors">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label"><i class="fas fa-shield-heart"></i> Our Doctor</div>
+        <h2 class="section-title">Meet The Talented Team<br>Driving Our Doctors</h2>
+      </div>
+      <p class="doctors-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem voluptates modi omnis dolore et mollitia dolorem alias voluptatibus tempora soluta ut officia ullam magnam obcaecati accusantium.</p>
+    </div>
+    <div class="doctors-4grid">
+      <!-- Doctor 1 -->
+      <div class="doc-card">
+        <div class="doc-card-img">
+          <div class="doc-rating"><i class="fas fa-star"></i> 4.9</div>
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=500&fit=crop&crop=top" alt="Dr. Catherine Denuve">
+          <div class="doc-share"><i class="fas fa-share-alt"></i></div>
+        </div>
+        <div class="doc-info">
+          <h4>Dr. Catherine Denuve</h4>
+          <span>Ophthalmologist</span>
+        </div>
+      </div>
+      <!-- Doctor 2 -->
+      <div class="doc-card">
+        <div class="doc-card-img">
+          <div class="doc-rating"><i class="fas fa-star"></i> 4.8</div>
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=500&fit=crop&crop=top" alt="Dr. Laurence Olivier">
+          <div class="doc-share"><i class="fas fa-share-alt"></i></div>
+        </div>
+        <div class="doc-info">
+          <h4>Dr. Laurence Olivier</h4>
+          <span>Retinal Specialist</span>
+        </div>
+      </div>
+      <!-- Doctor 3 -->
+      <div class="doc-card">
+        <div class="doc-card-img">
+          <div class="doc-rating"><i class="fas fa-star"></i> 4.9</div>
+          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&h=500&fit=crop&crop=top" alt="Dr. Susan Hopkins">
+          <div class="doc-share"><i class="fas fa-share-alt"></i></div>
+        </div>
+        <div class="doc-info">
+          <h4>Dr. Susan Hopkins</h4>
+          <span>Glaucoma Specialist</span>
+        </div>
+      </div>
+      <!-- Doctor 4 -->
+      <div class="doc-card">
+        <div class="doc-card-img">
+          <div class="doc-rating"><i class="fas fa-star"></i> 4.7</div>
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=500&fit=crop&crop=top" alt="Dr. Keanu Reeves">
+          <div class="doc-share"><i class="fas fa-share-alt"></i></div>
+        </div>
+        <div class="doc-info">
+          <h4>Dr. Keanu Reeves</h4>
+          <span>Pediatric Eye Care</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: STATS + TESTIMONIALS (Image 003) -->
+<section style="padding:80px 0 0;background:#f7f8fc;" id="testimonials">
+  <div class="container">
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="num">90+</span>
+        <div class="label">Expert Doctors</div>
+      </div>
+      <div class="stat-item">
+        <span class="num">26+</span>
+        <div class="label">Different Services</div>
+      </div>
+      <div class="stat-item">
+        <span class="num">35+</span>
+        <div class="label">Happy Patients</div>
+      </div>
+      <div class="stat-item">
+        <span class="num">10+</span>
+        <div class="label">Awards Win</div>
+      </div>
+    </div>
+
+    <div class="testimonials-intro">
+      <div class="section-label"><i class="fas fa-shield-heart"></i> Our Testimonials</div>
+      <h2 class="section-title">Real Experiences Exceptional Healthcare</h2>
+      <p class="section-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem voluptates modi omnis dolore et mollitia dolorem alias voluptatibus tempora soluta ut officia ullam magnam obcaecati accusantium.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: TESTIMONIAL CARDS (Image 004) -->
+<section class="testi-cards-section" style="background:#f7f8fc;padding-bottom:80px;">
+  <div class="container">
+    <div class="testi-slider">
+      <!-- Slide 1 (visible) -->
+      <div class="testi-track" id="testiSlide1">
+        <div class="testi-card">
+          <div>
+            <div class="testi-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <i class="fas fa-quote-right testi-quote-icon"></i>
+            <h4>Dry Eye Treatment</h4>
+            <p>We couldn't be happier with the results from Wonder Studio. Their team truly understood our needs exceptional design work that speaks to our brand.</p>
+          </div>
+          <div class="testi-author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="Isabella King">
+            <div class="testi-author-info">
+              <h5>Isabella King</h5>
+              <span>Head of Strategy</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div>
+            <div class="testi-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <i class="fas fa-quote-right testi-quote-icon"></i>
+            <h4>Contact Lens Fitting</h4>
+            <p>It was an incredible experience working with Wonder Studio. Their team's creativity brand stand out in an incredibly competitive market.</p>
+          </div>
+          <div class="testi-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Liam Rodriguez">
+            <div class="testi-author-info">
+              <h5>Liam Rodriguez</h5>
+              <span>Product Manager</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Dots -->
+    <div class="testi-dots">
+      <div class="tdot active" onclick="activeDot(this)"></div>
+      <div class="tdot-ring" onclick="activeDot(this)"><div class="tdot-ring-inner"></div></div>
+      <div class="tdot" onclick="activeDot(this)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: FAQ (Image 005) -->
+<section class="about-faq" id="faq">
+  <div class="container">
+    <div class="faq-left">
+      <div class="section-label"><i class="fas fa-shield-heart"></i> Faq's</div>
+      <h2 class="section-title">Clear Answers To Your Questions</h2>
+      <p class="section-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem voluptates modi omnis dolore et mollitia dolorem alias voluptatibus tempora soluta ut officia ullam magnam obcaecati accusantium.</p>
+      <div class="faq-img">
+        <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=700&h=400&fit=crop" alt="Doctor consultation">
+      </div>
+    </div>
+    <div class="faq-right">
+      <div class="faq-list">
+        <div class="faq-item active">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            How often should I get my eyes checked?
+            <span class="faq-q-icon"><i class="fas fa-eye"></i></span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-inner">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Can regular screen use harm my eyes?
+            <span class="faq-q-icon"><i class="fas fa-eye-slash"></i></span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-inner">Extended screen use can cause digital eye strain, also known as computer vision syndrome. Symptoms include dry eyes, headaches, and blurred vision. The 20-20-20 rule helps: every 20 minutes, look at something 20 feet away for 20 seconds.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            How do I know if I need glasses or contacts?
+            <span class="faq-q-icon"><i class="fas fa-eye-slash"></i></span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-inner">Common signs include squinting to see clearly, frequent headaches, difficulty reading, or blurred vision at distance or close range. A comprehensive eye exam is the best way to determine your needs.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            What are common signs of serious eye problems?
+            <span class="faq-q-icon"><i class="fas fa-eye-slash"></i></span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-inner">Warning signs include sudden vision loss, flashes of light, floaters, eye pain, redness, or a shadow across your vision. Any sudden change in vision should be treated as a medical emergency.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            Are contact lenses better than glasses?
+            <span class="faq-q-icon"><i class="fas fa-eye-slash"></i></span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-inner">Both have advantages. Contacts offer a wider field of view and are better for active lifestyles. Glasses are easier to maintain and don't touch your eyes. The best choice depends on your lifestyle and prescription.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: PARTNERS (Image 006) -->
+<section class="partners" id="partners">
+  <div class="container">
+    <div class="section-label"><i class="fas fa-shield-heart"></i> Our Partners</div>
+    <h2 class="section-title">Partners Who Trust Industrie</h2>
+    <div class="partners-grid">
+      <div class="partner-logo">
+        <span class="partner-text"><span class="partner-dot"></span>logoipsum<sup class="partner-asterisk">*</sup></span>
+      </div>
+      <div class="partner-logo">
+        <span class="partner-text"><span class="partner-dot"></span>logoipsum<sup class="partner-asterisk">*</sup></span>
+      </div>
+      <div class="partner-logo">
+        <span class="partner-text"><span class="partner-dot"></span>logoipsum<sup class="partner-asterisk">*</sup></span>
+      </div>
+      <div class="partner-logo">
+        <span class="partner-text"><span class="partner-dot"></span>logoipsum<sup class="partner-asterisk">*</sup></span>
+      </div>
+      <div class="partner-logo">
+        <span class="partner-text"><span class="partner-dot"></span>logoipsum<sup class="partner-asterisk">*</sup></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-contact-item"><div class="fc-icon"><i class="fas fa-map-marker-alt"></i></div><div class="fc-text"><span>Our Location</span><strong>123 Serenity Lane, Suite 101 UK</strong></div></div>
+      <div class="footer-contact-item"><div class="fc-icon"><i class="fas fa-phone"></i></div><div class="fc-text"><span>Phone Number</span><strong>+1 (555) 000-0000</strong></div></div>
+      <div class="footer-contact-item"><div class="fc-icon"><i class="fas fa-envelope"></i></div><div class="fc-text"><span>Email Address</span><strong>info@carenix.com</strong></div></div>
+    </div>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.2.9 4 2.3 5.3L12 22l3.7-8.7C17.1 12 18 10.2 18 8c0-3.5-2.5-6-6-6zm0 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg></div>
+          CARENIX
+        </a>
+        <p>Dedicated to your eye health with advanced care, expert doctors, and compassionate service.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-chevron-right" style="font-size:11px;"></i>Home</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right" style="font-size:11px;"></i>About Us</a></li>
+          <li><a href="index.html#services"><i class="fas fa-chevron-right" style="font-size:11px;"></i>Services</a></li>
+          <li><a href="index.html#doctors"><i class="fas fa-chevron-right" style="font-size:11px;"></i>Our Doctors</a></li>
+          <li><a href="index.html#blog"><i class="fas fa-chevron-right" style="font-size:11px;"></i>Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#"><i class="fas fa-chevron-right" style="font-size:11px;"></i>Cataract Evaluation</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right" style="font-size:11px;"></i>Contact Lens Fitting</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right" style="font-size:11px;"></i>Dry Eye Treatment</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right" style="font-size:11px;"></i>Glaucoma Surgery</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right" style="font-size:11px;"></i>Pediatric Eye Care</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul>
+          <li><a href="#"><i class="fas fa-map-marker-alt"></i>123 Serenity Lane, UK</a></li>
+          <li><a href="mailto:info@carenix.com"><i class="fas fa-envelope"></i>info@carenix.com</a></li>
+          <li><a href="#"><i class="fas fa-clock"></i>Mon – Fri: 8:00 – 6:30</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Carenix. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="back-top"><i class="fas fa-chevron-up"></i></a>
+
+<script>
+// FAQ toggle
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const allItems = document.querySelectorAll('.faq-item');
+  allItems.forEach(i => { if(i !== item) i.classList.remove('active'); });
+  item.classList.toggle('active');
+}
+
+// Testimonial dots (simple visual toggle)
+function activeDot(el) {
+  document.querySelectorAll('.tdot, .tdot-ring').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Scroll animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.style.animation = 'fadeInUp .7s ease forwards'; });
+}, {threshold: 0.15});
+document.querySelectorAll('.doc-card, .testi-card, .faq-item, .partner-logo, .stat-item').forEach(el => {
+  el.style.opacity = '0';
+  observer.observe(el);
+});
+</script>
+<style>@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}</style>
+</body>
+</html>

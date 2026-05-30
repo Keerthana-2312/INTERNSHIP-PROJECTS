@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog Details - CareNix Eye Care</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--navy:#0b1f45;--teal:#087267;--muted:#52565f;--soft:#fbfaff;--line:#ececf2;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;color:var(--navy);background:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.site-container{max-width:1280px;margin:0 auto;padding:0 32px}
+.top-bar{background:var(--navy);color:#fff;padding:10px 0;font-size:13px}
+.top-bar .site-container{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.top-bar-left,.top-bar-right{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.top-bar span{display:flex;align-items:center;gap:7px;opacity:.9}.top-bar i{color:#17a589}
+.navbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.navbar .site-container{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:var(--navy)}
+.logo-icon{width:40px;height:40px;background:var(--navy);border-radius:8px;display:flex;align-items:center;justify-content:center}.logo-icon svg{width:24px;height:24px;fill:#fff}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}.nav-links>li{position:relative}
+.nav-links>li>a{display:flex;align-items:center;gap:5px;padding:10px 13px;color:var(--navy);font-weight:700;font-size:14.5px;border-radius:6px}.nav-links>li>a:hover,.nav-links>li>a.active{color:var(--teal)}
+.dropdown{display:none;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 36px rgba(0,0,0,.12);min-width:180px;padding:8px 0;z-index:60}.dropdown a{display:block;padding:10px 18px;font-size:14px;font-weight:600;color:var(--navy)}.dropdown a:hover{background:#f0faf7;color:var(--teal)}.nav-links>li:hover .dropdown{display:block}
+.nav-actions{display:flex;align-items:center;gap:12px}.btn-appointment{background:var(--teal);color:#fff;padding:11px 20px;border-radius:8px;font-weight:800;font-size:14px}.btn-appointment:hover{background:#075d55}
+.hamburger{width:42px;height:42px;border:1.5px solid var(--line);border-radius:8px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#fff;cursor:pointer}.hamburger span{width:18px;height:2px;background:var(--navy);display:block;border-radius:2px}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;align-items:flex-start;justify-content:flex-end}.mobile-menu.open{display:flex}.mobile-menu-inner{background:#fff;width:300px;height:100vh;overflow-y:auto;padding:24px}.mobile-close{display:flex;justify-content:flex-end;margin-bottom:20px}.mobile-close button{background:none;border:none;font-size:22px;color:var(--navy);cursor:pointer}.mobile-nav{list-style:none}.mobile-nav a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-weight:700;color:var(--navy)}
+.hero{min-height:352px;background:linear-gradient(105deg,#d8faf6 0%,#edf7ff 56%,#fbffe9 100%);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;left:-120px;bottom:-210px;width:410px;height:410px;border-radius:50%;border:1px solid rgba(8,114,103,.08);box-shadow:0 0 0 18px rgba(8,114,103,.025),0 0 0 38px rgba(8,114,103,.02)}
+.hero h1{font-size:72px;line-height:1;font-weight:800;letter-spacing:-1px;margin-bottom:42px}
+.breadcrumb{display:flex;align-items:center;justify-content:center;gap:14px;font-size:17px;font-weight:800;color:#121725}
+.breadcrumb span{color:var(--teal)}
+.shape{position:absolute;pointer-events:none}
+.shape-steth{left:10.5%;top:58px;color:#169beb;font-size:86px;transform:rotate(-26deg);opacity:.95}
+.shape-plus{right:15.5%;top:48px;width:78px;height:78px;color:#f1a36e;filter:drop-shadow(0 0 12px rgba(241,163,110,.25))}
+.shape-plus::before,.shape-plus::after{content:'';position:absolute;border:3px solid currentColor;border-radius:2px}
+.shape-plus::before{width:100%;height:28px;left:0;top:25px}
+.shape-plus::after{width:28px;height:100%;left:25px;top:0}
+.shape-square{left:35%;top:223px;width:50px;height:50px;border:2px solid #766ce7;transform:rotate(-26deg);opacity:.75}
+.page{max-width:1510px;margin:0 auto;padding:112px 28px 88px;display:grid;grid-template-columns:minmax(0,980px) 400px;gap:38px;align-items:start}
+.article-img{width:100%;height:520px;object-fit:cover;border-radius:16px;display:block}
+.post-meta{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin:26px 0 18px;color:#303944;font-size:15px;font-weight:600}
+.post-meta span{display:inline-flex;align-items:center;gap:8px}.post-meta i{color:var(--teal)}
+.article h2{font-size:38px;line-height:1.22;font-weight:800;margin-bottom:20px}
+.article p{font-size:17px;line-height:1.75;color:var(--muted);margin-bottom:24px}
+.quote-box{background:var(--teal);color:#fff;border-radius:18px;padding:34px 42px;margin:24px 0 24px;display:grid;grid-template-columns:70px 1fr;gap:22px;align-items:center}
+.quote-mark{font-size:74px;line-height:1;font-weight:800;color:#fff}
+.quote-box p{color:#fff;margin:0;font-weight:700;line-height:1.65}
+.article h3{font-size:26px;font-weight:800;margin:26px 0 14px}
+.dual-images{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:22px 0 26px}
+.dual-images img,.video-card img{width:100%;height:385px;object-fit:cover;border-radius:14px;display:block}
+.check-list{list-style:none;display:grid;gap:18px;margin:28px 0 34px}
+.check-list li{font-size:17px;color:var(--muted);display:flex;align-items:center;gap:13px}
+.check-list i{width:24px;height:24px;border:2px solid var(--teal);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--teal);font-size:12px;flex-shrink:0}
+.video-card{position:relative;margin:24px 0 28px;border-radius:14px;overflow:hidden}
+.video-card::after{content:'';position:absolute;inset:0;background:rgba(9,24,56,.48)}
+.play-btn{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:2;width:112px;height:112px;border:none;border-radius:50%;background:#fff;color:#000;font-size:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.meta-share{border-top:1px solid var(--line);padding-top:34px;margin-top:38px;display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+.small-title{font-size:17px;font-weight:700;color:#111;margin-bottom:18px}
+.tag-list,.social-list{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tag-list a{background:#fbfbff;padding:15px 18px;border-radius:3px;font-size:17px;color:#101010}
+.social-list a{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:#3c3c3c;font-size:16px;transition:color .2s}.social-list a:hover{color:var(--teal)}
+.post-nav{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:44px 0 32px}
+.post-nav a{min-height:118px;border:1px solid var(--line);border-radius:16px;padding:34px 34px;display:flex;flex-direction:column;justify-content:center;gap:14px;color:#0d0d0d}
+.post-nav .next{text-align:right;align-items:flex-end}.nav-label{font-size:14px;text-transform:uppercase;letter-spacing:.02em}.nav-title{font-size:18px}
+.author-box{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:32px;display:grid;grid-template-columns:220px 1fr;gap:34px;align-items:center;margin:32px 0 56px}
+.author-box img{width:220px;height:210px;object-fit:cover;border-radius:14px}
+.author-box h3{font-size:26px;margin:0 0 12px}.author-box p{margin-bottom:22px}
+.author-box .social-list a{width:56px;height:56px;border-radius:50%;background:#daf8fb;color:#111;font-size:18px}
+.section-heading{font-size:28px;font-weight:800;margin-bottom:8px}.heading-line{width:34px;height:2px;background:#111;margin-bottom:28px}
+.comment-list{display:grid;gap:0;margin-bottom:54px}
+.comment{display:grid;grid-template-columns:112px 1fr;gap:28px;padding:0 0 36px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+.comment.reply{margin-left:160px}
+.comment img{width:112px;height:112px;border-radius:18px;object-fit:cover}
+.comment-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:4px 0 16px;font-size:17px;color:var(--muted)}
+.comment-meta strong{color:#111}.comment-meta i{color:var(--teal)}
+.reply-link{display:inline-flex;gap:8px;align-items:center;color:#4d4d4d;font-weight:700;margin-top:4px}
+.comment-form{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.comment-form textarea,.comment-form input{width:100%;height:66px;border:1px solid #cfd2d7;border-radius:5px;padding:0 16px;font:500 17px 'Manrope',sans-serif;color:#111;outline:none}
+.comment-form textarea{grid-column:1/3;height:168px;padding-top:18px;resize:vertical}
+.save-row{grid-column:1/3;display:flex;align-items:center;gap:12px;color:#222;font-size:17px}
+.save-row input{width:22px;height:22px;accent-color:var(--teal)}
+.submit-btn{width:max-content;border:none;border-radius:6px;background:var(--teal);color:#fff;font:800 17px 'Manrope',sans-serif;padding:18px 24px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.form-note{grid-column:1/3;color:var(--teal);font-weight:700;display:none}.form-note.show{display:block}
+.sidebar{position:sticky;top:24px;display:grid;gap:34px}
+.side-card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:36px}
+.side-title{font-size:28px;font-weight:800;margin-bottom:12px}.side-line{width:34px;height:2px;background:#111;margin-bottom:30px}
+.search-row{display:flex;height:66px}.search-row input{flex:1;border:1px solid #f0f0f3;border-right:none;padding:0 18px;font:500 16px 'Manrope',sans-serif;outline:none}.search-row button{width:66px;border:none;background:var(--teal);color:#fff;font-size:22px;border-radius:0 5px 5px 0;cursor:pointer}
+.cat-list{display:grid;gap:16px}.cat-list a{height:64px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#0c0c0c;font-size:16px;border-radius:2px;transition:color .2s,transform .2s}.cat-list a:hover{color:var(--teal);transform:translateX(3px)}
+.recent-list{display:grid}.recent-post{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid #dedee6}.recent-post:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}.recent-post img{width:96px;height:96px;border-radius:8px;object-fit:cover}.recent-post h4{font-size:18px;line-height:1.25;margin-bottom:10px;color:#080808}.recent-post time{font-size:15px;color:#4e535b;display:flex;gap:6px;align-items:center}.recent-post i{color:var(--teal)}
+.popular-tags{display:flex;flex-wrap:wrap;gap:18px}.popular-tags a{background:#fff;padding:15px 22px;border-radius:5px;font-size:17px;color:#0d0d0d}.popular-tags a.active,.popular-tags a:hover{background:var(--teal);color:#fff}
+.scroll-top{position:fixed;right:24px;bottom:24px;width:48px;height:48px;border:none;border-radius:7px;background:var(--teal);color:#fff;font-size:20px;cursor:pointer;z-index:20;box-shadow:0 12px 28px rgba(8,114,103,.25)}
+.video-modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}.video-modal.open{display:flex}.video-dialog{background:#fff;border-radius:14px;padding:34px;max-width:560px;text-align:center}.video-dialog h3{font-size:24px;margin-bottom:12px}.video-dialog p{color:var(--muted);line-height:1.6;margin-bottom:22px}.video-dialog button{border:none;background:var(--teal);color:#fff;border-radius:6px;padding:12px 20px;font-weight:800;cursor:pointer}
+footer{background:var(--navy);color:rgba(255,255,255,.85);position:relative;overflow:hidden}footer .site-container{position:relative;z-index:1}.footer-top{padding:50px 0 20px;display:flex;gap:30px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:40px;flex-wrap:wrap}.footer-contact-item{display:flex;align-items:center;gap:16px;padding:0 32px;border-right:1px solid rgba(255,255,255,.1);flex:1;min-width:200px}.footer-contact-item:last-child{border-right:none}.fc-icon{width:48px;height:48px;background:rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#17a589;flex-shrink:0}.fc-text span{font-size:12px;opacity:.65;display:block}.fc-text strong{font-size:15px;font-weight:700}.footer-main{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding:0 0 40px}.footer-brand .logo{color:#fff;margin-bottom:16px;display:inline-flex}.footer-brand p{font-size:13.5px;line-height:1.75;opacity:.7;max-width:240px;margin-bottom:20px}.social-links{display:flex;gap:10px}.social-link{width:36px;height:36px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font-size:14px;transition:all .3s}.social-link:hover{background:var(--teal);border-color:var(--teal);color:#fff}.footer-col h4{font-size:15px;font-weight:700;color:#fff;margin-bottom:18px}.footer-col h4::after{content:'';display:block;width:28px;height:2px;background:#17a589;margin-top:8px}.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}.footer-col a{color:rgba(255,255,255,.7);font-size:14px;transition:color .2s}.footer-col a:hover{color:#17a589}.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;display:flex;align-items:center;justify-content:space-between;font-size:13px;opacity:.65;flex-wrap:wrap;gap:12px}.footer-bottom-links{display:flex;gap:20px}
+@media(max-width:1180px){.nav-links,.btn-appointment{display:none}.hamburger{display:flex}.page{grid-template-columns:1fr}.sidebar{position:relative;top:auto;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.side-card{min-width:360px;scroll-snap-align:start}.article-img{height:440px}.footer-main{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.site-container{padding:0 20px}.top-bar .site-container{align-items:flex-start}.hero{min-height:300px}.hero h1{font-size:46px;margin-bottom:28px}.shape-steth{left:4%;font-size:56px}.shape-plus{right:7%;width:52px;height:52px}.shape-plus::before{height:19px;top:17px}.shape-plus::after{width:19px;left:17px}.shape-square{display:none}.page{padding:56px 18px}.article h2{font-size:30px}.article-img{height:340px}.dual-images,.post-nav,.comment-form{grid-template-columns:1fr}.dual-images img,.video-card img{height:280px}.quote-box{grid-template-columns:1fr;padding:28px}.meta-share{flex-direction:column}.author-box{grid-template-columns:1fr}.author-box img{width:100%;height:260px}.comment,.comment.reply{grid-template-columns:76px 1fr;gap:16px;margin-left:0}.comment img{width:76px;height:76px}.comment-form textarea,.save-row,.form-note{grid-column:1}.side-card{min-width:310px;padding:28px}.play-btn{width:84px;height:84px}.footer-main{grid-template-columns:1fr}.footer-contact-item{border-right:none;padding:0}.footer-bottom{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div class="site-container">
+    <div class="top-bar-left">
+      <span><i class="fas fa-map-marker-alt"></i> 123 Serenity Lane, Suite 101 UK</span>
+      <span><i class="fas fa-envelope"></i> info@carenix.com</span>
+      <span><i class="fas fa-clock"></i> Mon - Fri 8:00 - 6:30</span>
+    </div>
+    <div class="top-bar-right"><span><i class="fas fa-phone"></i> +1 234 467 88</span></div>
+  </div>
+</div>
+<nav class="navbar">
+  <div class="site-container">
+    <a href="index.html" class="logo"><div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.2.9 4 2.3 5.3L12 22l3.7-8.7C17.1 12 18 10.2 18 8c0-3.5-2.5-6-6-6zm0 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg></div>CARENIX</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="service.html">Service <i class="fas fa-chevron-down"></i></a><div class="dropdown"><a href="service.html">Services</a><a href="servicedetails.html">Service Details</a></div></li>
+      <li><a href="ourdoctors.html">Our Doctors</a></li>
+      <li><a href="blog.html" class="active">Blog <i class="fas fa-chevron-down"></i></a><div class="dropdown"><a href="blog.html">Blog</a><a href="blogdetails.html">Blog Details</a></div></li>
+      <li><a href="#footer">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions"><a href="#footer" class="btn-appointment">Book Appointment <i class="fas fa-arrow-up-right-from-square"></i></a><button class="hamburger" onclick="openMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu" onclick="closeMobileMenuOutside(event)">
+  <div class="mobile-menu-inner">
+    <div class="mobile-close"><button onclick="closeMobileMenu()" aria-label="Close menu"><i class="fas fa-times"></i></button></div>
+    <ul class="mobile-nav">
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="service.html">Services</a></li><li><a href="servicedetails.html">Service Details</a></li><li><a href="ourdoctors.html">Our Doctors</a></li><li><a href="blog.html">Blog</a></li><li><a href="blogdetails.html">Blog Details</a></li><li><a href="#footer" onclick="closeMobileMenu()">Contact</a></li>
+    </ul>
+  </div>
+</div>
+<section class="hero">
+  <i class="fa-solid fa-stethoscope shape shape-steth"></i>
+  <span class="shape shape-plus" aria-hidden="true"></span>
+  <span class="shape shape-square" aria-hidden="true"></span>
+  <div>
+    <h1>Blog Details</h1>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right"></i><span>Blog Details</span></nav>
+  </div>
+</section>
+
+<div class="page">
+  <main class="article">
+    <img class="article-img" src="https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?w=1200&q=85" alt="Patient during detailed vision test">
+    <div class="post-meta">
+      <span><i class="fa-solid fa-user"></i> By Admin</span>
+      <span><i class="fa-solid fa-calendar-days"></i> March 17, 2026</span>
+      <span><i class="fa-solid fa-comments"></i> 10 Comments</span>
+    </div>
+
+    <h2>How do Inherited Retinal Diseases Happen?</h2>
+    <p>Gubergren sit et facilisis eirmod ut in takimata sanctus ipsum est diam duo eirmod ipsum tempor takimata stet. Diam ullamcorper mazim clita sit est consetetur ut sed commodo duis lorem sea ut nihil esse dolore. Iusto kasd diam at luptatum dolores sea duo quis laoreet sit sed commodo.</p>
+    <p>There are many variations of passages of Lorem Ipsum available, but majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum.</p>
+
+    <div class="quote-box">
+      <div class="quote-mark">"</div>
+      <p>“Mosico has been an invaluable partner to us. Any talent we've worked with has shown a deep understanding of digital experiences. They're seamlessly integrate with our team and meet the level of craft that we hold ourselves accountable with our team and meet to.” - David Warner</p>
+    </div>
+
+    <p>Labore et elitr eum tation duo sanctus et ipsum. Elitr kasd sed consetetur velit vero erat et diam. Ipsum iusto exerci nobis nonumy. Ea ut lorem veniam elit iusto rebum elit. Blandit ut sadipscing exerci eos et et nonumy.</p>
+    <h3>Share Your Experience</h3>
+    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.</p>
+    <div class="dual-images">
+      <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=700&q=85" alt="Close eye treatment">
+      <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=700&q=85" alt="Smiling patient at eye exam">
+    </div>
+
+    <p>Minim nihil molestie sed no no soluta nonumy nonumy tempor velit sit kasd clita. Voluptua vel erat vero et lorem tempor nulla. Dolor dolores sanctus eros justo accusam soluta aliquyam gubergren luptatum duo consetetur esse aliquyam diam sit diam.</p>
+    <h3>Let's Build a Healthy</h3>
+    <p>Sanctus dolore et voluptua sea diam diam no vero consequat praesent. Dolore dolor dolore dolore amet nisl at. Dolore vel dolor dolores accusam. Vero veniam qui vero et kasd voluptua esse sit dolores sit at.</p>
+    <ul class="check-list">
+      <li><i class="fa-solid fa-check"></i> Residential and commercial cleaning expertise</li>
+      <li><i class="fa-solid fa-check"></i> Crystal-clear windows guaranteed</li>
+      <li><i class="fa-solid fa-check"></i> Processing customer feedback to improve cleaning</li>
+      <li><i class="fa-solid fa-check"></i> Eco-friendly cleaning solutions used</li>
+    </ul>
+
+    <div class="video-card">
+      <img src="https://images.unsplash.com/photo-1578496479531-32e296d5c6e1?w=1200&q=85" alt="Doctor helping a young patient with vision frames">
+      <button class="play-btn" type="button" onclick="openVideo()" aria-label="Play video"><i class="fa-solid fa-play"></i></button>
+    </div>
+
+    <p>Dolor zzril iriure sanctus sanctus facilisis et aliquyam sanctus sit at. Consequat dolor et ipsum no sed clita exerci invidunt elitr dolor dolores amet tincidunt amet dolor sanctus ad volutpat. Ea quod wisi accusam erat vero diam sea lorem aliquyam.</p>
+    <p>Et amet est takimata erat adipiscing dolore invidunt diam eu dolor sed sit. Dolore et erat rebum no lorem et. Ut lorem dignissim nostrud aliquyam. Elitr vulputate diam et sed invidunt in tempor lorem accusam dolores gubergren no.</p>
+
+    <div class="meta-share">
+      <div>
+        <div class="small-title">Releted Tags</div>
+        <div class="tag-list"><a href="#">Medical</a><a href="#">Glasses</a></div>
+      </div>
+      <div>
+        <div class="small-title">Social Share</div>
+        <div class="social-list"><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-x-twitter"></i></a><a href="#"><i class="fa-brands fa-pinterest-p"></i></a></div>
+      </div>
+    </div>
+
+    <div class="post-nav">
+      <a href="#"><span class="nav-label"><i class="fa-solid fa-chevron-left"></i> Previous Post</span><span class="nav-title">Agricultural Infrastructure in Rural Areas</span></a>
+      <a class="next" href="#"><span class="nav-label">Next Post <i class="fa-solid fa-chevron-right"></i></span><span class="nav-title">Hidden Advantages And Information</span></a>
+    </div>
+
+    <div class="author-box">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=85" alt="Richard M. Fudge">
+      <div>
+        <h3>Richard M. Fudge</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <div class="social-list"><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-x-twitter"></i></a><a href="#"><i class="fa-brands fa-pinterest-p"></i></a></div>
+      </div>
+    </div>
+
+    <h3 class="section-heading">4 Comments</h3>
+    <div class="heading-line"></div>
+    <div class="comment-list">
+      <div class="comment"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&q=85" alt="Tracey Liam"><div><div class="comment-meta">by <strong>Tracey Liam</strong> - <span><i class="fa-solid fa-clock"></i> 3 days ago</span></div><p>Undertakes laborious physical exercise, except to obtain some advantage from it but who has any right to find fault with man who chooses to enjoy.</p><a class="reply-link" href="#"><i class="fa-solid fa-reply"></i> Reply</a></div></div>
+      <div class="comment reply"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=85" alt="John Doe"><div><div class="comment-meta">by <strong>John Doe</strong> - <span><i class="fa-solid fa-clock"></i> 2 days ago</span></div><p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis explicabo deleniti mollitia reprehenderit illo quo consequuntur eos.</p><a class="reply-link" href="#"><i class="fa-solid fa-reply"></i> Reply</a></div></div>
+      <div class="comment"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=85" alt="Mitchel Adnan"><div><div class="comment-meta">by <strong>Mitchel Adnan</strong> - <span><i class="fa-solid fa-clock"></i> 6 days ago</span></div><p>Undertakes laborious physical exercise, except to obtain some advantage from it but who has any right to find fault with man who chooses to enjoy.</p><a class="reply-link" href="#"><i class="fa-solid fa-reply"></i> Reply</a></div></div>
+      <div class="comment"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=85" alt="Roberr Martin"><div><div class="comment-meta">by <strong>Roberr Martin</strong> - <span><i class="fa-solid fa-clock"></i> 10 days ago</span></div><p>Undertakes laborious physical exercise, except to obtain some advantage from it but who has any right to find fault with man who chooses to enjoy.</p><a class="reply-link" href="#"><i class="fa-solid fa-reply"></i> Reply</a></div></div>
+    </div>
+
+    <h3 class="section-heading">Leave a Comment</h3>
+    <div class="heading-line"></div>
+    <form class="comment-form" onsubmit="submitComment(event)">
+      <input id="firstName" type="text" placeholder="First Name" required>
+      <input id="lastName" type="text" placeholder="Last Name" required>
+      <input id="email" type="email" placeholder="Email" required>
+      <input id="website" type="url" placeholder="Website">
+      <textarea id="message" placeholder="Message" required></textarea>
+      <label class="save-row"><input type="checkbox"> Save my name, email, and website in this browser for the next time I comment.</label>
+      <button class="submit-btn" type="submit">Post Comment <i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+      <div class="form-note" id="commentNote">Thanks, your comment has been received.</div>
+    </form>
+  </main>
+
+  <aside class="sidebar">
+    <div class="side-card">
+      <h3 class="side-title">Search</h3><div class="side-line"></div>
+      <form class="search-row" onsubmit="searchBlog(event)"><input id="blogSearch" type="search" placeholder="Search"><button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></form>
+    </div>
+    <div class="side-card">
+      <h3 class="side-title">Categories List</h3><div class="side-line"></div>
+      <div class="cat-list">
+        <a href="#">Eye Care <span>(12)</span></a><a href="#">Glasses <span>(8)</span></a><a href="#">Eye Treatment <span>(15)</span></a><a href="#">Glaucoma <span>(10)</span></a><a href="#">Ophthalmology <span>(17)</span></a>
+      </div>
+    </div>
+    <div class="side-card">
+      <h3 class="side-title">Recent Post</h3><div class="side-line"></div>
+      <div class="recent-list">
+        <a class="recent-post" href="#"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=200&q=85" alt=""><div><h4>Signs or risk factors for eye disease</h4><time><i class="fa-solid fa-calendar-days"></i> Jan 12, 2026</time></div></a>
+        <a class="recent-post" href="#"><img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=200&q=85" alt=""><div><h4>What Can You Do To Reduce Dry Eyes</h4><time><i class="fa-solid fa-calendar-days"></i> Jan 15, 2026</time></div></a>
+        <a class="recent-post" href="#"><img src="https://images.unsplash.com/photo-1550831107-1553da8c8464?w=200&q=85" alt=""><div><h4>Protect Your Eyes From Dust And Disease</h4><time><i class="fa-solid fa-calendar-days"></i> Jan 18, 2026</time></div></a>
+      </div>
+    </div>
+    <div class="side-card">
+      <h3 class="side-title">Popular Tags</h3><div class="side-line"></div>
+      <div class="popular-tags"><a href="#">Medical</a><a class="active" href="#">Glasses</a><a href="#">Repair</a><a href="#">Health Care</a><a href="#">Professional</a><a href="#">Service</a><a href="#">Technology</a></div>
+    </div>
+  </aside>
+</div>
+
+<footer id="footer">
+  <div class="site-container">
+    <div class="footer-top">
+      <div class="footer-contact-item"><div class="fc-icon"><i class="fas fa-phone"></i></div><div class="fc-text"><span>Have Any Question?</span><strong>+1 234 467 88</strong></div></div>
+      <div class="footer-contact-item"><div class="fc-icon"><i class="fas fa-envelope"></i></div><div class="fc-text"><span>Send Email</span><strong>info@carenix.com</strong></div></div>
+      <div class="footer-contact-item"><div class="fc-icon"><i class="fas fa-location-dot"></i></div><div class="fc-text"><span>Visit Clinic</span><strong>123 Serenity Lane, Suite 101 UK</strong></div></div>
+    </div>
+    <div class="footer-main">
+      <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.2.9 4 2.3 5.3L12 22l3.7-8.7C17.1 12 18 10.2 18 8c0-3.5-2.5-6-6-6zm0 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" fill="white"/></svg></div>CARENIX</a><p>Providing compassionate, expert eye care to help you see life clearly at every stage.</p><div class="social-links"><a href="#" class="social-link"><i class="fab fa-instagram"></i></a><a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-link"><i class="fab fa-x-twitter"></i></a><a href="#" class="social-link"><i class="fab fa-pinterest-p"></i></a></div></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="ourdoctors.html">Our Doctors</a></li><li><a href="service.html">Services</a></li><li><a href="#footer">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Our Services</h4><ul><li><a href="service.html">Cataract Evaluation</a></li><li><a href="service.html">Contact Lens Fitting</a></li><li><a href="service.html">Dry Eye Treatment</a></li><li><a href="service.html">Pediatric Eye Care</a></li></ul></div>
+      <div class="footer-col"><h4>Opening Hours</h4><ul><li><a href="#">Monday - Friday: 8:00am - 4:00pm</a></li><li><a href="#">Saturday: 8:00am - 12:00pm</a></li><li><a href="#">Sunday: 8:00am - 10:00am</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>Copyright 2026 Carenix All Rights Reserved</span><div class="footer-bottom-links"><a href="#">Terms and Conditions</a><a href="#">Privacy Policy</a></div></div>
+  </div>
+</footer>
+
+<button class="scroll-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+<div class="video-modal" id="videoModal" onclick="if(event.target===this)closeVideo()"><div class="video-dialog"><h3>Video Preview</h3><p>This play button is connected and ready for your video embed. Send the video URL when you want this wired to a real clip.</p><button type="button" onclick="closeVideo()">Close</button></div></div>
+<script>
+function openMobileMenu(){document.getElementById('mobileMenu').classList.add('open')}
+function closeMobileMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+function closeMobileMenuOutside(e){if(e.target===document.getElementById('mobileMenu'))closeMobileMenu()}
+function openVideo(){document.getElementById('videoModal').classList.add('open')}
+function closeVideo(){document.getElementById('videoModal').classList.remove('open')}
+function searchBlog(e){e.preventDefault();const value=document.getElementById('blogSearch').value.trim();if(value)alert('Searching for: '+value)}
+function submitComment(e){e.preventDefault();document.getElementById('commentNote').classList.add('show');e.target.reset()}
+</script>
+</body>
+</html>
